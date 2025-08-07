@@ -1,0 +1,123 @@
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { FiShoppingCart, FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
+import { useTheme } from '../context/ThemeContext';
+
+export default function Navbar({ cartCount }) {
+  const { darkMode, toggleTheme } = useTheme();
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const location = useLocation();
+
+  const navLinks = [
+    { to: '/', label: 'Home' },
+    { to: '/menu', label: 'Menu' },
+    { to: '/cart', label: 'Cart' },
+  ];
+
+  const isActive = (path) => location.pathname === path;
+
+  return (
+    <nav className={`${darkMode ? 'bg-gray-800' : 'bg-amber-200'} shadow-md`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-20">
+          {/* Logo */}
+          <div className="flex-shrink-0 flex items-center">
+            <Link to="/" className="flex items-center">
+              <span className={`text-2xl font-bold ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+                Foodix
+              </span>
+            </Link>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`px-3 py-2 rounded-md text-sm font-medium ${
+                  isActive(link.to)
+                    ? `${darkMode ? 'bg-gray-700 text-white' : 'bg-amber-300 text-gray-900'}`
+                    : `${darkMode ? 'text-gray-300 hover:bg-gray-700 hover:text-white' : 'text-gray-700 hover:bg-amber-100'}`
+                }`}
+              >
+                {link.label}
+                {link.to === '/cart' && cartCount > 0 && (
+                  <span className="ml-1 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
+            ))}
+
+            {/* Theme Toggle */}
+            <button
+              onClick={toggleTheme}
+              className={`p-2 rounded-full ${darkMode ? 'text-yellow-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-amber-300'}`}
+              aria-label="Toggle theme"
+            >
+              {darkMode ? <FiMoon size={20} /> : <FiSun size={20} /> }
+            </button>
+          </div>
+
+          {/* Mobile menu button */}
+          <div className="flex items-center md:hidden">
+            <Link to="/cart" className="p-2 mr-2 relative">
+              <FiShoppingCart className={`h-6 w-6 ${darkMode ? 'text-white' : 'text-gray-700'}`} />
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-1 inline-flex items-center justify-center h-5 w-5 rounded-full bg-red-500 text-xs text-white">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-md inline-flex items-center justify-center focus:outline-none"
+              aria-expanded="false"
+            >
+              <span className="sr-only">Open main menu</span>
+              {mobileMenuOpen ? (
+                <FiX className={`block h-6 w-6 ${darkMode ? 'text-white' : 'text-gray-700'}`} />
+              ) : (
+                <FiMenu className={`block h-6 w-6 ${darkMode ? 'text-white' : 'text-gray-700'}`} />
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden">
+          <div className={`px-2 pt-2 pb-3 space-y-1 sm:px-3 ${darkMode ? 'bg-gray-800' : 'bg-amber-100'}`}>
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block px-3 py-2 rounded-md text-base font-medium ${
+                  isActive(link.to)
+                    ? `${darkMode ? 'bg-gray-700 text-white' : 'bg-amber-200 text-gray-900'}`
+                    : `${darkMode ? 'text-gray-300 hover:bg-gray-700 hover:text-white' : 'text-gray-700 hover:bg-amber-200'}`
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <button
+              onClick={() => {
+                toggleTheme();
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full text-left px-3 py-2 rounded-md text-base font-medium ${
+                darkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-amber-200'
+              }`}
+            >
+              {darkMode ? 'Light Mode' : 'Dark Mode'}
+            </button>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};
