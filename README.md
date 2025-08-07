@@ -50,6 +50,10 @@ A modern, responsive food delivery web application built with React, React Route
 
 4. Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
 
+## Live Demo
+
+Check out the live demo deployed on Vercel: [https://foodix-io.vercel.app/](https://foodix-io.vercel.app/)
+
 ## Project Structure
 
 ```
