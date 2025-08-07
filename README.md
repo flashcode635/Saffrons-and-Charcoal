@@ -30,8 +30,8 @@ A modern, responsive food delivery web application built with React, React Route
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
-   cd foodix
+   git clone https://github.com/flashcode635/foodix.io.git
+   cd foodix.io
    ```
 
 2. Install dependencies:
