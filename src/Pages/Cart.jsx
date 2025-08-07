@@ -5,14 +5,6 @@ import { useTheme } from '../context/ThemeContext';
 
 export default function Cart({ cart, removeFromCart, updateQuantity }) {
   const { darkMode } = useTheme();
-  
-  // Sample cart data - in a real app, this would come from props or context
-  const sampleCartItems = [
-    { id: 1, name: 'Classic Burger', price: 8.99, quantity: 2, image: '/Burger.jpg' },
-    { id: 12, name: 'Tomato Pizza', price: 12.99, quantity: 1, image: '/TomatoPizza.jpg' },
-    { id: 3, name: 'Chicken Wings', price: 10.99, quantity: 1, image: '/Chickenwings.jpg' },
-    { id: 8, name: 'Cheesecake', price: 7.99, quantity: 1, image: '/cheese-cake.jpg' },
-  ];
 
   // Calculate subtotal
   const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -82,6 +74,7 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
       </div>
     );
   }
+else{
 
   return (
     <div className={`min-h-screen py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
@@ -116,7 +109,7 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
                           <h3 className={darkMode ? 'text-white' : 'text-gray-900'}>
                             {item.name}
                           </h3>
-                          <p className="ml-4">${(item.price * item.quantity).toFixed(2)}</p>
+                          <p className={`ml-4  ${darkMode ? 'text-white' : 'text-gray-900'}`}>${(item.price * item.quantity).toFixed(2)}</p>
                         </div>
                         <p className={`mt-1 text-sm ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>
                           {item.category}
@@ -167,7 +160,7 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
             {/* Order summary */}
             <div className="mt-10 lg:mt-0 lg:col-span-5">
               <div className={`rounded-lg p-6 ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow`}>
-                <h2 className="text-lg font-medium text-gray-900 dark:text-white">
+                <h2 className={`text-lg font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
                   Order Summary
                 </h2>
 
@@ -176,7 +169,7 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
                     <p className={`text-sm ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>
                       Subtotal
                     </p>
-                    <p className="text-sm font-medium text-gray-900 dark:text-white">
+                    <p className={`text-sm font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
                       ${subtotal.toFixed(2)}
                     </p>
                   </div>
@@ -185,7 +178,7 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
                     <p className={`text-base font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
                       Total
                     </p>
-                    <p className="text-base font-medium text-gray-900 dark:text-white">
+                    <p className={`text-base font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
                       ${total.toFixed(2)}
                     </p>
                   </div>
@@ -221,4 +214,5 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
       </div>
     </div>
   );
+}
 }
