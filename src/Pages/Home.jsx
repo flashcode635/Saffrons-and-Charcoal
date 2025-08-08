@@ -168,7 +168,7 @@ export default function Home() {
                       </Link>
                     </h3>
                     <p className="mt-1 text-sm text-amber-600">${item.price.toFixed(2)}</p>
-                    <p className="mt-1 text-sm text-gray-500">{item.category}</p>
+                    <p className="mt-1 text-sm text-gray-300">{item.category}</p>
                   </div>
                 </div>
               ))}
