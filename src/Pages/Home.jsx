@@ -167,8 +167,8 @@ export default function Home() {
                         {item.name}
                       </Link>
                     </h3>
-                    <p className="mt-1 text-sm text-amber-600">${item.price.toFixed(2)}</p>
-                    <p className="mt-1 text-sm text-gray-300">{item.category}</p>
+                    <p className="mt-1 text-sm text-amber-500">${item.price.toFixed(2)}</p>
+                    <p className="mt-1 text-sm text-gray-200 bg-amber-700 px-2 rounded-xl w-fit" >{item.category}</p>
                   </div>
                 </div>
               ))}
