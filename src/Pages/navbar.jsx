@@ -64,7 +64,7 @@ export default function Navbar({ cartCount }) {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center md:hidden z-50">
             <Link to="/cart" className="p-2 mr-2 relative">
               <FiShoppingCart className={`h-6 w-6 ${darkMode ? 'text-white' : 'text-gray-700'}`} />
               {cartCount > 0 && (
@@ -91,8 +91,8 @@ export default function Navbar({ cartCount }) {
 
       {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden">
-          <div className={`px-2 pt-2 pb-3 space-y-1 sm:px-3 ${darkMode ? 'bg-gray-800' : 'bg-amber-100'}`}>
+        <div className=" md:hidden">
+          <div className={` ${darkMode ? 'bg-gray-900' : 'bg-amber-100'} px-2 pt-2 pb-3 space-y-1 z-5000  sm:${darkMode ? 'bg-gray-900' : 'bg-amber-100'} sm:px-3`}>
             {navLinks.map((link) => (
               <Link
                 key={link.to}
