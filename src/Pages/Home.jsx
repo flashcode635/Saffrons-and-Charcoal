@@ -52,7 +52,10 @@ export default function Home() {
                   <span className="block text-amber-600">Delivered to your door</span>
                 </h1>
                 <p className={`mt-3 text-base sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0 ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>
-                  Order your favorite meals from the best restaurants in town. Fast delivery, great prices, and amazing food!
+                  Order your favorite meals from the best restaurants in town. 
+                </p>
+                  <p className={` md:mt-0 text-base sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:text-xl lg:mx-0 ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>
+                  Fast delivery, great prices, and amazing food!
                 </p>
                 <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
                   <div className="rounded-md shadow">
@@ -86,7 +89,7 @@ export default function Home() {
       </div>
 
       {/* Food Categories */}
-      <div className="py-12 bg-white dark:bg-gray-800">
+      <div className={`py-12 ${darkMode?'bg-gray-800':'bg-amber-50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className={`text-3xl font-extrabold sm:text-4xl ${darkMode ? 'text-white' : 'text-gray-900'}`}>
@@ -111,12 +114,16 @@ export default function Home() {
                       alt={category.name}
                       className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
                     />
-                    <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <span className="text-white text-xl font-semibold">{category.name}</span>
-                    </div>
+                    {/* <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <span className=" text-xl font-semibold" 
+                      style={{color:`${darkMode?'white':'black'}`}}>
+                        {category.name}</span>
+                    </div> */}
                   </div>
-                  <div className="p-4">
-                    <h3 className={`text-lg font-medium text-center ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+                  <div className="p-4" 
+                  style={{color:` ${darkMode ? 'white' : 'black'}`,
+                            backgroundColor:`${darkMode?'rgb(17, 24, 39)':'white'}`}} >
+                    <h3 className={`text-lg font-medium text-center`} >
                       {category.name}
                     </h3>
                   </div>
@@ -128,7 +135,7 @@ export default function Home() {
       </div>
 
       {/* Featured Items */}
-      <div className={`py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+      <div className={`py-12 ${darkMode ? 'bg-gray-900' : 'bg-amber-100'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className={`text-3xl font-extrabold sm:text-4xl ${darkMode ? 'text-white' : 'text-gray-900'}`}>

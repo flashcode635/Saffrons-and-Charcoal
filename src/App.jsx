@@ -46,14 +46,21 @@ export default function App() {
   };
 
   return (
+    <div style={{marginTop:0, paddingTop:0}}>
+
     <ThemeProvider value={{ darkMode, toggleTheme }}>
       <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity }}>
-        <div className={`min-h-screen ${darkMode ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'}`}>
+        <div className={`min-h-screen min-w-screen
+        //  ${darkMode ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'} 
+         `} style={{
+    backgroundColor: darkMode ? "#111827" : "#F9FAFB", // bg-gray-900 / bg-gray-50
+    color: darkMode ? "#FFFFFF" : "#111827"            // text-white / text-gray-900
+  }}>
           <Router>
             <Navbar cartCount={cart.reduce((sum, item) => sum + item.quantity, 0)} />
             <main 
             // className="container mx-auto  py-8 "
-            className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8"
+            className="min-w-screen mx-auto pt-0"
             // style={{width:'1180px',height:'max-content'}}
             >
               <Routes>
@@ -76,5 +83,6 @@ export default function App() {
         </div>
       </CartContext.Provider>
     </ThemeProvider>
+    </div>
   );
 }

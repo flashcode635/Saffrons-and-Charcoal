@@ -186,7 +186,8 @@ export default function Menu() {
                       <h3 className={`text-lg font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
                         {item.name}
                       </h3>
-                      <p className="mt-1 text-sm text-amber-600">${item.price.toFixed(2)}</p>
+                    <p className="mt-1 text-sm text-amber-600">{"\u20B9"}{item.price.toFixed(2)}</p>
+
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
                         {item.category}
                       </span>

@@ -17,8 +17,11 @@ export default function Navbar({ cartCount }) {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className={`${darkMode ? 'bg-gray-800' : 'bg-amber-200'} shadow-md`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav 
+    className={`${darkMode ? 'bg-gray-900' : 'bg-amber-200'} h-[13vh] sm:h-auto min-w-screen `}
+     style={{
+    boxShadow:  `${darkMode?"inset 0 -4px 6px rgba(0, 0, 0, 0.2)":""} `,}}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8  ">
         <div className="flex justify-between h-20">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
