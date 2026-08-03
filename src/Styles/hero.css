@@ -1,5 +1,5 @@
 .inputbox{
-    overflow: none;
+    overflow:none;
     color: black;
     border: 2px solid rgba(255, 166, 0, 0.728);
     border-radius: 10px;
@@ -7,8 +7,9 @@
     
 }
 .home-page-hero-section{
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.044), rgba(7, 1, 1, 0.563),rgba(0, 0, 0, 0) ), url('https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg');
+    /*background: linear-gradient(to bottom, rgba(0, 0, 0, 0.044), rgba(7, 1, 1, 0.563),rgba(0, 0, 0, 0) ), url('https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg');*/
     height: 100vh;
+    z-index: 10;
     /* padding-top: 20px; */
     width: 100vw;
     background-position:top;
@@ -23,4 +24,12 @@
 }
 .hero-color{
     color: beige;
+}
+.hero-image{
+    background-image: url("../assets/heroimage.png");
+    background-size: cover;
+    background-position: center;
+    z-index: 9; /* 10 is for navbar*/
+    height: 100vh;
+    width:100%;
 }

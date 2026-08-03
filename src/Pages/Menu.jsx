@@ -3,36 +3,51 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { CartContext } from '../App';
 import { useTheme } from '../context/ThemeContext';
 
+// Import images from assets
+import Burger from '../assets/Burger.jpg';
+import CheeseBurger from '../assets/cheeseBurger.jpg';
+import ChickenWings from '../assets/Chickenwings.jpg';
+import ChilliPotato from '../assets/ChilliPotato.jpg';
+import ColdCoffee from '../assets/ColdCoffee.jpg';
+import CreamSticks from '../assets/CreamSticks.jpg';
+import CupCake from '../assets/CupCake.jpg';
+import CheeseCake from '../assets/cheese-cake.jpg';
+import ChocolatePastery from '../assets/chocolate-pastery.jpg';
+import HotDog from '../assets/HotDog.jpg';
+import SingleHotDog from '../assets/SingleHotDog.jpg';
+import TomatoPizza from '../assets/TomatoPizza.jpg';
+import SandWich from '../assets/SandWich.jpg';
+
 // Sample menu data
 const menuItems = [
   // Burgers
-  { id: 1, name: 'Classic Burger', price: 8.99, category: 'Burgers', description: 'Juicy beef patty with lettuce, tomato, and special sauce', image: '/Burger.jpg' },
-  { id: 2, name: 'Cheeseburger', price: 9.99, category: 'Burgers', description: 'Classic burger with American cheese, lettuce, and tomato', image: '/cheeseBurger.jpg' },
+  { id: 1, name: 'Classic Burger', price: 8.99, category: 'Burgers', description: 'Juicy beef patty with lettuce, tomato, and special sauce', image: Burger },
+  { id: 2, name: 'Cheeseburger', price: 9.99, category: 'Burgers', description: 'Classic burger with American cheese, lettuce, and tomato', image: CheeseBurger },
   
   // Chicken
-  { id: 3, name: 'Chicken Wings', price: 10.99, category: 'Chicken', description: 'Crispy chicken wings with your choice of sauce', image: '/Chickenwings.jpg' },
+  { id: 3, name: 'Chicken Wings', price: 10.99, category: 'Chicken', description: 'Crispy chicken wings with your choice of sauce', image: ChickenWings },
   
   // Sides
-  { id: 4, name: 'Chilli Potato', price: 5.99, category: 'Sides', description: 'Spicy fried potatoes with tangy sauce', image: '/ChilliPotato.jpg' },
+  { id: 4, name: 'Chilli Potato', price: 5.99, category: 'Sides', description: 'Spicy fried potatoes with tangy sauce', image: ChilliPotato },
   
   // Beverages
-  { id: 5, name: 'Cold Coffee', price: 4.99, category: 'Beverages', description: 'Iced coffee with milk and sugar', image: '/ColdCoffee.jpg' },
+  { id: 5, name: 'Cold Coffee', price: 4.99, category: 'Beverages', description: 'Iced coffee with milk and sugar', image: ColdCoffee },
   
   // Desserts
-  { id: 6, name: 'Cream Sticks', price: 6.99, category: 'Desserts', description: 'Crispy pastry sticks with sweet cream filling', image: '/CreamSticks.jpg' },
-  { id: 7, name: 'Cupcake', price: 3.99, category: 'Desserts', description: 'Moist cupcake with buttercream frosting', image: '/CupCake.jpg' },
-  { id: 8, name: 'Cheesecake', price: 7.99, category: 'Desserts', description: 'Classic New York style cheesecake', image: '/cheese-cake.jpg' },
-  { id: 9, name: 'Chocolate Pastry', price: 5.99, category: 'Desserts', description: 'Rich chocolate pastry with layers of cream', image: '/chocolate-pastery.jpg' },
+  { id: 6, name: 'Cream Sticks', price: 6.99, category: 'Desserts', description: 'Crispy pastry sticks with sweet cream filling', image: CreamSticks },
+  { id: 7, name: 'Cupcake', price: 3.99, category: 'Desserts', description: 'Moist cupcake with buttercream frosting', image: CupCake },
+  { id: 8, name: 'Cheesecake', price: 7.99, category: 'Desserts', description: 'Classic New York style cheesecake', image: CheeseCake },
+  { id: 9, name: 'Chocolate Pastry', price: 5.99, category: 'Desserts', description: 'Rich chocolate pastry with layers of cream', image: ChocolatePastery },
   
   // Hot Dogs
-  { id: 10, name: 'Classic Hot Dog', price: 6.99, category: 'Hot Dogs', description: 'All-beef hot dog with your choice of toppings', image: '/HotDog.jpg' },
-  { id: 11, name: 'Single Hot Dog', price: 5.99, category: 'Hot Dogs', description: 'Single all-beef hot dog with mustard and ketchup', image: '/SingleHotDog.jpg' },
+  { id: 10, name: 'Classic Hot Dog', price: 6.99, category: 'Hot Dogs', description: 'All-beef hot dog with your choice of toppings', image: HotDog },
+  { id: 11, name: 'Single Hot Dog', price: 5.99, category: 'Hot Dogs', description: 'Single all-beef hot dog with mustard and ketchup', image: SingleHotDog },
   
   // Pizza
-  { id: 12, name: 'Tomato Pizza', price: 12.99, category: 'Pizza', description: 'Classic tomato pizza with mozzarella and basil', image: '/TomatoPizza.jpg' },
+  { id: 12, name: 'Tomato Pizza', price: 12.99, category: 'Pizza', description: 'Classic tomato pizza with mozzarella and basil', image: TomatoPizza },
   
   // Sandwiches
-  { id: 13, name: 'Club Sandwich', price: 8.99, category: 'Sandwiches', description: 'Triple-decker sandwich with turkey, bacon, and veggies', image: '/SandWich.jpg' },
+  { id: 13, name: 'Club Sandwich', price: 8.99, category: 'Sandwiches', description: 'Triple-decker sandwich with turkey, bacon, and veggies', image: SandWich },
 ];
 
 // Get unique categories
@@ -86,19 +101,19 @@ export default function Menu() {
   // Loading skeleton
   if (isLoading) {
     return (
-      <div className={`min-h-screen py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-gray-900' : 'bg-yellow-100'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="animate-pulse">
-            <div className="h-8 bg-gray-300 dark:bg-gray-700 rounded w-1/3 mb-8"></div>
+            <div className="h-8 bg-gray-300  rounded w-1/3 mb-8"></div>
             <div className="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
               {[...Array(8)].map((_, index) => (
-                <div key={index} className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
-                  <div className="h-48 bg-gray-300 dark:bg-gray-700"></div>
+                <div key={index} className="bg-white  rounded-lg shadow overflow-hidden">
+                  <div className="h-48 bg-gray-300 "></div>
                   <div className="p-4">
-                    <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded w-3/4 mb-2"></div>
-                    <div className="h-4 bg-gray-200 dark:bg-gray-600 rounded w-1/4 mb-4"></div>
-                    <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-full mb-2"></div>
-                    <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-5/6"></div>
+                    <div className="h-4 bg-gray-300  rounded w-3/4 mb-2"></div>
+                    <div className="h-4 bg-gray-200  rounded w-1/4 mb-4"></div>
+                    <div className="h-3 bg-gray-200  rounded w-full mb-2"></div>
+                    <div className="h-3 bg-gray-200  rounded w-5/6"></div>
                   </div>
                 </div>
               ))}
@@ -110,7 +125,7 @@ export default function Menu() {
   }
 
   return (
-    <div className={`min-h-screen py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+    <div className={`min-h-screen  py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h1 className={`text-3xl font-extrabold sm:text-4xl ${darkMode ? 'text-white' : 'text-gray-900'}`}>
@@ -125,7 +140,7 @@ export default function Menu() {
         <div className="mb-12">
           <div className=" md:items-center md:justify-between gap-4">
             {/* Search */}
-            <div className="relative flex-1 max-w-md justify-center items-center">
+            <div className="relative flex-1 max-w-full justify-center items-center">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <svg className="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />

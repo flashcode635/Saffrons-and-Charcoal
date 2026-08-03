@@ -25,7 +25,7 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
 
   if (cart.length === 0) {
     return (
-      <div className={`min-h-screen py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <svg
@@ -77,7 +77,7 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
 else{
 
   return (
-    <div className={`min-h-screen py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+    <div className={`min-h-screen  py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto lg:max-w-none">
           <h1 className={`text-3xl font-extrabold ${darkMode ? 'text-white' : 'text-gray-900'} mb-8`}>

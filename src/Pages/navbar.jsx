@@ -17,12 +17,17 @@ export default function Navbar({ cartCount }) {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav 
-    className={`${darkMode ? 'bg-gray-900' : 'bg-amber-200'} h-[13vh] sm:h-auto min-w-screen `}
+    <nav
+    className={`w-full  h-[5vh] sm:h-auto min-w-   z-10 fixed`}
+    >
+    <div
      style={{
-    boxShadow:  `${darkMode?"inset 0 -4px 6px rgba(0, 0, 0, 0.2)":""} `,}}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8  ">
-        <div className="flex justify-between h-20">
+       boxShadow: darkMode
+           ? "0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2)"
+           : "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)"
+     }}
+        className={`max-w-7xl m-4 rounded-xl px-4 sm:px-6 lg:px-8 ${darkMode ? 'bg-gray-900' : 'bg-yellow-50/20'}   `}>
+        <div className="flex justify-between   h-14 ">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
             <Link to="/" className="flex items-center">
@@ -54,13 +59,13 @@ export default function Navbar({ cartCount }) {
             ))}
 
             {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className={`p-2 rounded-full ${darkMode ? 'text-yellow-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-amber-300'}`}
-              aria-label="Toggle theme"
-            >
-              {darkMode ? <FiMoon size={20} /> : <FiSun size={20} /> }
-            </button>
+            {/*<button*/}
+            {/*  onClick={toggleTheme}*/}
+            {/*  className={`p-2 rounded-full ${darkMode ? 'text-yellow-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-amber-300'}`}*/}
+            {/*  aria-label="Toggle theme"*/}
+            {/*>*/}
+            {/*  {darkMode ? <FiMoon size={20} /> : <FiSun size={20} /> }*/}
+            {/*</button>*/}
           </div>
 
           {/* Mobile menu button */}

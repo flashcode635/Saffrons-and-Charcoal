@@ -1,22 +1,32 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import '../Styles/hero.css';
 
+// Import images from assets
+import Burger from '../assets/Burger.jpg';
+import TomatoPizza from '../assets/TomatoPizza.jpg';
+import HotDog from '../assets/HotDog.jpg';
+import CheeseCake from '../assets/cheese-cake.jpg';
+import ColdCoffee from '../assets/ColdCoffee.jpg';
+import ChilliPotato from '../assets/ChilliPotato.jpg';
+import ChickenWings from '../assets/Chickenwings.jpg';
+import hero from "../assets/heroimage.png"
 // Sample data
 const categories = [
-  { id: 1, name: 'Burgers', image: '/Burger.jpg' },
-  { id: 2, name: 'Pizza', image: '/TomatoPizza.jpg' },
-  { id: 3, name: 'Hot Dogs', image: '/HotDog.jpg' },
-  { id: 4, name: 'Desserts', image: '/cheese-cake.jpg' },
-  { id: 5, name: 'Beverages', image: '/ColdCoffee.jpg' },
-  { id: 6, name: 'Sides', image: '/ChilliPotato.jpg' },
+  { id: 1, name: 'Burgers', image: Burger },
+  { id: 2, name: 'Pizza', image: TomatoPizza },
+  { id: 3, name: 'Hot Dogs', image: HotDog },
+  { id: 4, name: 'Desserts', image: CheeseCake },
+  { id: 5, name: 'Beverages', image: ColdCoffee },
+  { id: 6, name: 'Sides', image: ChilliPotato },
 ];
 
 const featuredItems = [
-  { id: 1, name: 'Classic Burger', price: 8.99, category: 'Burgers', image: '/Burger.jpg' },
-  { id: 2, name: 'Tomato Pizza', price: 12.99, category: 'Pizza', image: '/TomatoPizza.jpg' },
-  { id: 3, name: 'Chicken Wings', price: 10.99, category: 'Chicken', image: '/Chickenwings.jpg' },
-  { id: 4, name: 'Cheesecake', price: 7.99, category: 'Desserts', image: '/cheese-cake.jpg' },
+  { id: 1, name: 'Classic Burger', price: 8.99, category: 'Burgers', image: Burger },
+  { id: 2, name: 'Tomato Pizza', price: 12.99, category: 'Pizza', image: TomatoPizza },
+  { id: 3, name: 'Chicken Wings', price: 10.99, category: 'Chicken', image: ChickenWings },
+  { id: 4, name: 'Cheesecake', price: 7.99, category: 'Desserts', image: CheeseCake },
 ];
 
 export default function Home() {
@@ -33,61 +43,63 @@ export default function Home() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen  flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-amber-500"></div>
       </div>
     );
   }
 
   return (
-    <div className={`min-h-screen ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`} style={{}}>
+    <div className={`min-h-screen  ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`} style={{}}>
       {/* Hero Banner */}
-      <div className={`relative ${darkMode ? 'bg-gray-800' : 'bg-amber-100'} overflow-hidden`}>
-        <div className="max-w-7xl mx-auto">
-          <div className="relative z-10 pb-8 sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
-            <main className="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
-              <div className="sm:text-center lg:text-left">
-                <h1 className="text-4xl tracking-tight font-extrabold sm:text-5xl md:text-6xl">
-                  <span className={`block ${darkMode ? 'text-white' : 'text-gray-900'}`}>Delicious food</span>
-                  <span className="block text-amber-600">Delivered to your door</span>
-                </h1>
-                <p className={`mt-3 text-base sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0 ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>
-                  Order your favorite meals from the best restaurants in town. 
-                </p>
-                  <p className={` md:mt-0 text-base sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:text-xl lg:mx-0 ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>
-                  Fast delivery, great prices, and amazing food!
-                </p>
-                <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
-                  <div className="rounded-md shadow">
-                    <Link
-                      to="/menu"
-                      className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-amber-600 hover:bg-amber-700 md:py-4 md:text-lg md:px-10"
-                    >
-                      Order Now
-                    </Link>
-                  </div>
-                  <div className="mt-3 sm:mt-0 sm:ml-3">
-                    <Link
-                      to="/menu"
-                      className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-amber-700 bg-amber-100 hover:bg-amber-200 md:py-4 md:text-lg md:px-10"
-                    >
-                      View Menu
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </main>
-          </div>
-        </div>
-        <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-          <img
-            className="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full"
-            src="/Burger.jpg"
-            alt="Delicious food"
-          />
-        </div>
+      {/*<div className={`relative ${darkMode ? 'bg-gray-800' : 'bg-amber-100'} overflow-hidden`}>*/}
+      {/*  <div className="max-w-7xl mx-auto">*/}
+      {/*    <div className="relative z-10 pb-8 sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">*/}
+      {/*      <main className="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">*/}
+      {/*        <div className="sm:text-center lg:text-left">*/}
+      {/*          <h1 className="text-4xl tracking-tight font-extrabold sm:text-5xl md:text-6xl">*/}
+      {/*            <span className={`block ${darkMode ? 'text-white' : 'text-gray-900'}`}>Delicious food</span>*/}
+      {/*            <span className="block text-amber-600">Delivered to your door</span>*/}
+      {/*          </h1>*/}
+      {/*          <p className={`mt-3 text-base sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0 ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>*/}
+      {/*            Order your favorite meals from the best restaurants in town. */}
+      {/*          </p>*/}
+      {/*            <p className={` md:mt-0 text-base sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:text-xl lg:mx-0 ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>*/}
+      {/*            Fast delivery, great prices, and amazing food!*/}
+      {/*          </p>*/}
+      {/*          <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">*/}
+      {/*            <div className="rounded-md shadow">*/}
+      {/*              <Link*/}
+      {/*                to="/menu"*/}
+      {/*                className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-amber-600 hover:bg-amber-700 md:py-4 md:text-lg md:px-10"*/}
+      {/*              >*/}
+      {/*                Order Now*/}
+      {/*              </Link>*/}
+      {/*            </div>*/}
+      {/*            <div className="mt-3 sm:mt-0 sm:ml-3">*/}
+      {/*              <Link*/}
+      {/*                to="/menu"*/}
+      {/*                className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-amber-700 bg-amber-100 hover:bg-amber-200 md:py-4 md:text-lg md:px-10"*/}
+      {/*              >*/}
+      {/*                View Menu*/}
+      {/*              </Link>*/}
+      {/*            </div>*/}
+      {/*          </div>*/}
+      {/*        </div>*/}
+      {/*      </main>*/}
+      {/*    </div>*/}
+      {/*  </div>*/}
+      {/*  <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 z-9">*/}
+      {/*    <img*/}
+      {/*      className="h-screen w-screen object-cover"*/}
+      {/*      src={hero}*/}
+      {/*      alt="Delicious food"*/}
+      {/*    />*/}
+      {/*  </div>*/}
+      {/*</div>*/}
+      <div  className={"hero-image"}>
+            flkwe kfpkepfkw
       </div>
-
       {/* Food Categories */}
       <div className={`py-12 ${darkMode?'bg-gray-800':'bg-amber-50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -116,7 +128,7 @@ export default function Home() {
                     />
                     {/* <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <span className=" text-xl font-semibold" 
-                      style={{color:`${darkMode?'white':'black'}`}}>
+                       style={{color:`${darkMode?'white':'black'}`}}>
                         {category.name}</span>
                     </div> */}
                   </div>

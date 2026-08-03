@@ -5,14 +5,14 @@ import Home from './Pages/Home';
 import Menu from './Pages/Menu';
 import Cart from './Pages/Cart';
 import Checkout from './Pages/Checkout';
-import { ThemeProvider } from './context/ThemeContext';
+import { useTheme } from './context/ThemeContext';
 import './App.css';
 
 export const CartContext = createContext();
 
 export default function App() {
   const [cart, setCart] = useState([]);
-  const [darkMode, setDarkMode] = useState(false);
+  const { darkMode } = useTheme();
 
   const addToCart = (item) => {
     setCart(prevCart => {
@@ -41,16 +41,11 @@ export default function App() {
     );
   };
 
-  const toggleTheme = () => {
-    setDarkMode(!darkMode);
-  };
-
   return (
     <div style={{marginTop:0, paddingTop:0}}>
 
-    <ThemeProvider value={{ darkMode, toggleTheme }}>
       <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity }}>
-        <div className={`min-h-screen min-w-screen
+        <div className={`min-h-screen  w-full      
         //  ${darkMode ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'} 
          `} style={{
     backgroundColor: darkMode ? "#111827" : "#F9FAFB", // bg-gray-900 / bg-gray-50
@@ -60,7 +55,7 @@ export default function App() {
             <Navbar cartCount={cart.reduce((sum, item) => sum + item.quantity, 0)} />
             <main 
             // className="container mx-auto  py-8 "
-            className="min-w-screen mx-auto pt-0"
+            className="w-full       mx-auto pt-0"
             // style={{width:'1180px',height:'max-content'}}
             >
               <Routes>
@@ -82,7 +77,6 @@ export default function App() {
           </Router>
         </div>
       </CartContext.Provider>
-    </ThemeProvider>
     </div>
   );
 }
