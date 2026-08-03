@@ -101,7 +101,7 @@ export default function Menu() {
   // Loading skeleton
   if (isLoading) {
     return (
-      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-gray-900' : 'bg-yellow-100'}`}>
+      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-black' : 'bg-yellow-100'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="animate-pulse">
             <div className="h-8 bg-gray-300  rounded w-1/3 mb-8"></div>
@@ -125,10 +125,10 @@ export default function Menu() {
   }
 
   return (
-    <div className={`min-h-screen  py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+    <div className={`min-h-screen  py-12 ${darkMode ? 'bg-black' : 'bg-gray-50'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h1 className={`text-3xl font-extrabold sm:text-4xl ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+          <h1 className={`text-3xl font-extrabold sm:text-4xl ${darkMode ? 'text-white' : 'text-black'}`}>
             Our Menu
           </h1>
           <p className={`mt-3 max-w-2xl mx-auto text-xl ${darkMode ? 'text-gray-300' : 'text-gray-500'} sm:mt-4`}>
@@ -149,7 +149,7 @@ export default function Menu() {
               <input
                 type="text"
                 className={`block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md leading-5 ${
-                  darkMode ? 'bg-gray-800 text-white placeholder-gray-400' : 'bg-white text-gray-900 placeholder-gray-500'
+                  darkMode ? 'bg-gray-800 text-white placeholder-gray-400' : 'bg-white text-black placeholder-gray-500'
                 } focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500`}
                 style={{justifyContent:'center',alignItems:'center', margin:'20px 0px'}}
                 placeholder="Search menu items..."
@@ -198,7 +198,7 @@ export default function Menu() {
                 <div className="p-4">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className={`text-lg font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+                      <h3 className={`text-lg font-medium ${darkMode ? 'text-white' : 'text-black'}`}>
                         {item.name}
                       </h3>
                     <p className="mt-1 text-sm text-amber-600">{"\u20B9"}{item.price.toFixed(2)}</p>
@@ -237,7 +237,7 @@ export default function Menu() {
                 d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <h3 className={`mt-2 text-lg font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+            <h3 className={`mt-2 text-lg font-medium ${darkMode ? 'text-white' : 'text-black'}`}>
               No items found
             </h3>
             <p className={`mt-1 text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>

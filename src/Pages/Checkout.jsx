@@ -62,7 +62,7 @@ export default function Checkout({ cart }) {
   // Order confirmation screen
   if (orderPlaced) {
     return (
-      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-black' : 'bg-gray-50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <div className={`text-center p-8 rounded-lg ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow-lg`}>
@@ -83,7 +83,7 @@ export default function Checkout({ cart }) {
                   </svg>
                 </div>
               </div>
-              <h2 className={`mt-4 text-2xl font-extrabold ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+              <h2 className={`mt-4 text-2xl font-extrabold ${darkMode ? 'text-white' : 'text-black'}`}>
                 Order Confirmed!
               </h2>
               <p className={`mt-2 text-lg ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>
@@ -113,13 +113,13 @@ export default function Checkout({ cart }) {
   }
 
   return (
-    <div className={`min-h-screen  py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+    <div className={`min-h-screen  py-12 ${darkMode ? 'bg-black' : 'bg-gray-50'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="lg:grid lg:grid-cols-2 lg:gap-12">
           {/* Checkout Form */}
           <div className="lg:col-span-1">
             <div className="mb-8">
-              <h2 className={`text-2xl font-extrabold ${darkMode ? 'text-white' : 'text-gray-900'} mb-6`}>
+              <h2 className={`text-2xl font-extrabold ${darkMode ? 'text-white' : 'text-black'} mb-6`}>
                 Delivery Information
               </h2>
               
@@ -140,7 +140,7 @@ export default function Checkout({ cart }) {
                         className={`block w-full rounded-md ${
                           darkMode
                             ? 'bg-gray-700 border-gray-600 text-white'
-                            : 'border-gray-300 text-gray-900'
+                            : 'border-gray-300 text-black'
                         } shadow-sm focus:ring-amber-500 focus:border-amber-500`}
                       />
                     </div>
@@ -161,7 +161,7 @@ export default function Checkout({ cart }) {
                         className={`block w-full rounded-md ${
                           darkMode
                             ? 'bg-gray-700 border-gray-600 text-white'
-                            : 'border-gray-300 text-gray-900'
+                            : 'border-gray-300 text-black'
                         } shadow-sm focus:ring-amber-500 focus:border-amber-500`}
                       />
                     </div>
@@ -183,7 +183,7 @@ export default function Checkout({ cart }) {
                         className={`block w-full rounded-md ${
                           darkMode
                             ? 'bg-gray-700 border-gray-600 text-white'
-                            : 'border-gray-300 text-gray-900'
+                            : 'border-gray-300 text-black'
                         } shadow-sm focus:ring-amber-500 focus:border-amber-500`}
                       />
                     </div>
@@ -204,7 +204,7 @@ export default function Checkout({ cart }) {
                         className={`block w-full rounded-md ${
                           darkMode
                             ? 'bg-gray-700 border-gray-600 text-white'
-                            : 'border-gray-300 text-gray-900'
+                            : 'border-gray-300 text-black'
                         } shadow-sm focus:ring-amber-500 focus:border-amber-500`}
                       />
                     </div>
@@ -225,7 +225,7 @@ export default function Checkout({ cart }) {
                         className={`block w-full rounded-md ${
                           darkMode
                             ? 'bg-gray-700 border-gray-600 text-white'
-                            : 'border-gray-300 text-gray-900'
+                            : 'border-gray-300 text-black'
                         } shadow-sm focus:ring-amber-500 focus:border-amber-500`}
                       />
                     </div>
@@ -246,7 +246,7 @@ export default function Checkout({ cart }) {
                         className={`block w-full rounded-md ${
                           darkMode
                             ? 'bg-gray-700 border-gray-600 text-white'
-                            : 'border-gray-300 text-gray-900'
+                            : 'border-gray-300 text-black'
                         } shadow-sm focus:ring-amber-500 focus:border-amber-500`}
                       />
                     </div>
@@ -267,7 +267,7 @@ export default function Checkout({ cart }) {
                         className={`block w-full rounded-md ${
                           darkMode
                             ? 'bg-gray-700 border-gray-600 text-white'
-                            : 'border-gray-300 text-gray-900'
+                            : 'border-gray-300 text-black'
                         } shadow-sm focus:ring-amber-500 focus:border-amber-500`}
                       />
                     </div>
@@ -287,7 +287,7 @@ export default function Checkout({ cart }) {
                         className={`block w-full rounded-md ${
                           darkMode
                             ? 'bg-gray-700 border-gray-600 text-white'
-                            : 'border-gray-300 text-gray-900'
+                            : 'border-gray-300 text-black'
                         } shadow-sm focus:ring-amber-500 focus:border-amber-500`}
                         placeholder="Any special instructions for delivery"
                       />
@@ -350,7 +350,7 @@ export default function Checkout({ cart }) {
           {/* Order Summary */}
           <div className="lg:col-span-1">
             <div className={`${darkMode ? 'bg-gray-800' : 'bg-white'} shadow rounded-lg p-6`}>
-              <h2 className="text-lg font-medium text-gray-900 dark:text-white mb-6">
+              <h2 className="text-lg font-medium text-black dark:text-white mb-6">
                 Order Summary
               </h2>
 
@@ -368,7 +368,7 @@ export default function Checkout({ cart }) {
 
                       <div className="ml-4 flex-1 flex flex-col">
                         <div>
-                          <div className="flex justify-between text-base font-medium text-gray-900 dark:text-white">
+                          <div className="flex justify-between text-base font-medium text-black dark:text-white">
                             <h3>{item.name}</h3>
                             <p className="ml-4">${(item.price * item.quantity).toFixed(2)}</p>
                           </div>
@@ -386,19 +386,19 @@ export default function Checkout({ cart }) {
                 <div className="space-y-3">
                   <div className="flex justify-between text-base font-medium">
                     <p className={darkMode ? 'text-gray-300' : 'text-gray-700'}>Subtotal</p>
-                    <p className={darkMode ? 'text-white' : 'text-gray-900'}>${subtotal.toFixed(2)}</p>
+                    <p className={darkMode ? 'text-white' : 'text-black'}>${subtotal.toFixed(2)}</p>
                   </div>
                   <div className="flex justify-between text-base font-medium">
                     <p className={darkMode ? 'text-gray-300' : 'text-gray-700'}>Tax</p>
-                    <p className={darkMode ? 'text-white' : 'text-gray-900'}>${tax.toFixed(2)}</p>
+                    <p className={darkMode ? 'text-white' : 'text-black'}>${tax.toFixed(2)}</p>
                   </div>
                   <div className="flex justify-between text-base font-medium">
                     <p className={darkMode ? 'text-gray-300' : 'text-gray-700'}>Delivery Fee</p>
-                    <p className={darkMode ? 'text-white' : 'text-gray-900'}>${deliveryFee.toFixed(2)}</p>
+                    <p className={darkMode ? 'text-white' : 'text-black'}>${deliveryFee.toFixed(2)}</p>
                   </div>
                   <div className="flex justify-between text-lg font-bold border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
-                    <p className={darkMode ? 'text-white' : 'text-gray-900'}>Total</p>
-                    <p className={darkMode ? 'text-white' : 'text-gray-900'}>${total.toFixed(2)}</p>
+                    <p className={darkMode ? 'text-white' : 'text-black'}>Total</p>
+                    <p className={darkMode ? 'text-white' : 'text-black'}>${total.toFixed(2)}</p>
                   </div>
                 </div>
 

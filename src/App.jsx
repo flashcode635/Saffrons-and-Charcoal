@@ -46,10 +46,10 @@ export default function App() {
 
       <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity }}>
         <div className={`min-h-screen  w-full      
-        //  ${darkMode ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'} 
+        //  ${darkMode ? 'bg-black text-white' : 'bg-gray-50 text-black'} 
          `} style={{
-    backgroundColor: darkMode ? "#111827" : "#F9FAFB", // bg-gray-900 / bg-gray-50
-    color: darkMode ? "#FFFFFF" : "#111827"            // text-white / text-gray-900
+    backgroundColor: darkMode ? "#111827" : "#F9FAFB", // bg-black / bg-gray-50
+    color: darkMode ? "#FFFFFF" : "#111827"            // text-white / text-black
   }}>
           <Router>
             <Navbar cartCount={cart.reduce((sum, item) => sum + item.quantity, 0)} />

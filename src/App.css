@@ -1,5 +1,9 @@
-/* .container{
-    width: 1180px !important;
-    height: max-content !important;
-    margin: 0%;
-} */
+.hero-image{
+    background-image: url("./assets/heroimage.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 9; /* 10 is for navbar*/
+    height: 100vh;
+    width:100%;
+}

@@ -25,7 +25,7 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
 
   if (cart.length === 0) {
     return (
-      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-black' : 'bg-gray-50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <svg
@@ -42,7 +42,7 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
                 d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
               />
             </svg>
-            <h2 className={`mt-2 text-lg font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+            <h2 className={`mt-2 text-lg font-medium ${darkMode ? 'text-white' : 'text-black'}`}>
               Your cart is empty
             </h2>
             <p className={`mt-1 text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
@@ -77,10 +77,10 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
 else{
 
   return (
-    <div className={`min-h-screen  py-12 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+    <div className={`min-h-screen  py-12 ${darkMode ? 'bg-black' : 'bg-gray-50'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto lg:max-w-none">
-          <h1 className={`text-3xl font-extrabold ${darkMode ? 'text-white' : 'text-gray-900'} mb-8`}>
+          <h1 className={`text-3xl font-extrabold ${darkMode ? 'text-white' : 'text-black'} mb-8`}>
             Shopping Cart
           </h1>
 
@@ -106,10 +106,10 @@ else{
                     <div className="ml-4 flex-1 flex flex-col">
                       <div>
                         <div className="flex justify-between text-base font-medium">
-                          <h3 className={darkMode ? 'text-white' : 'text-gray-900'}>
+                          <h3 className={darkMode ? 'text-white' : 'text-black'}>
                             {item.name}
                           </h3>
-                          <p className={`ml-4  ${darkMode ? 'text-white' : 'text-gray-900'}`}>${(item.price * item.quantity).toFixed(2)}</p>
+                          <p className={`ml-4  ${darkMode ? 'text-white' : 'text-black'}`}>${(item.price * item.quantity).toFixed(2)}</p>
                         </div>
                         <p className={`mt-1 text-sm ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>
                           {item.category}
@@ -160,7 +160,7 @@ else{
             {/* Order summary */}
             <div className="mt-10 lg:mt-0 lg:col-span-5">
               <div className={`rounded-lg p-6 ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow`}>
-                <h2 className={`text-lg font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+                <h2 className={`text-lg font-medium ${darkMode ? 'text-white' : 'text-black'}`}>
                   Order Summary
                 </h2>
 
@@ -169,16 +169,16 @@ else{
                     <p className={`text-sm ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>
                       Subtotal
                     </p>
-                    <p className={`text-sm font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+                    <p className={`text-sm font-medium ${darkMode ? 'text-white' : 'text-black'}`}>
                       ${subtotal.toFixed(2)}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between border-t border-gray-200 dark:border-gray-700 pt-4">
-                    <p className={`text-base font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+                    <p className={`text-base font-medium ${darkMode ? 'text-white' : 'text-black'}`}>
                       Total
                     </p>
-                    <p className={`text-base font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+                    <p className={`text-base font-medium ${darkMode ? 'text-white' : 'text-black'}`}>
                       ${total.toFixed(2)}
                     </p>
                   </div>

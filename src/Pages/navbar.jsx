@@ -1,7 +1,7 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { FiShoppingCart, FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
-import { useTheme } from '../context/ThemeContext';
+import React from "react";
+import { Link, useLocation } from "react-router-dom";
+import { FiShoppingCart, FiSun, FiMoon, FiMenu, FiX } from "react-icons/fi";
+import { useTheme } from "../context/ThemeContext";
 
 export default function Navbar({ cartCount }) {
   const { darkMode, toggleTheme } = useTheme();
@@ -9,30 +9,27 @@ export default function Navbar({ cartCount }) {
   const location = useLocation();
 
   const navLinks = [
-    { to: '/', label: 'Home' },
-    { to: '/menu', label: 'Menu' },
-    { to: '/cart', label: 'Cart' },
+    { to: "/", label: "Home" },
+    { to: "/menu", label: "Menu" },
+    { to: "/cart", label: "Cart" },
   ];
 
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav
-    className={`w-full  h-[5vh] sm:h-auto min-w-   z-10 fixed`}
-    >
-    <div
-     style={{
-       boxShadow: darkMode
-           ? "0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2)"
-           : "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)"
-     }}
-        className={`max-w-7xl m-4 rounded-xl px-4 sm:px-6 lg:px-8 ${darkMode ? 'bg-gray-900' : 'bg-yellow-50/20'}   `}>
+    <nav className={`w-full  h-[5vh] sm:h-auto z-10 absolute`}>
+      <div
+        style={{
+          boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+        }}
+        className={`max-w-7xl m-4 rounded-xl px-4 sm:px-6 lg:px-8 bg-yellow-50/20   `}
+      >
         <div className="flex justify-between   h-14 ">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
             <Link to="/" className="flex items-center">
-              <span className={`text-2xl font-bold ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-                Foodix
+              <span className={`text-2xl font-bold text-white font-bussin `}>
+                SAFFRONS & CHARCOAL
               </span>
             </Link>
           </div>
@@ -45,12 +42,12 @@ export default function Navbar({ cartCount }) {
                 to={link.to}
                 className={`px-3 py-2 rounded-md text-sm font-medium ${
                   isActive(link.to)
-                    ? `${darkMode ? 'bg-gray-700 text-white' : 'bg-amber-300 text-gray-900'}`
-                    : `${darkMode ? 'text-gray-300 hover:bg-gray-700 hover:text-white' : 'text-gray-700 hover:bg-amber-100'}`
+                    ? `bg-amber-300 text-black`
+                    : `text-gray-300 hover:bg-amber-100 hover:text-black`
                 }`}
               >
                 {link.label}
-                {link.to === '/cart' && cartCount > 0 && (
+                {link.to === "/cart" && cartCount > 0 && (
                   <span className="ml-1 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
                     {cartCount}
                   </span>
@@ -71,7 +68,9 @@ export default function Navbar({ cartCount }) {
           {/* Mobile menu button */}
           <div className="flex items-center md:hidden z-50">
             <Link to="/cart" className="p-2 mr-2 relative">
-              <FiShoppingCart className={`h-6 w-6 ${darkMode ? 'text-white' : 'text-gray-700'}`} />
+              <FiShoppingCart
+                className={`h-6 w-6 ${darkMode ? "text-white" : "text-gray-700"}`}
+              />
               {cartCount > 0 && (
                 <span className="absolute -top-1 -right-1 inline-flex items-center justify-center h-5 w-5 rounded-full bg-red-500 text-xs text-white">
                   {cartCount}
@@ -85,9 +84,13 @@ export default function Navbar({ cartCount }) {
             >
               <span className="sr-only">Open main menu</span>
               {mobileMenuOpen ? (
-                <FiX className={`block h-6 w-6 ${darkMode ? 'text-white' : 'text-gray-700'}`} />
+                <FiX
+                  className={`block h-6 w-6 ${darkMode ? "text-white" : "text-gray-700"}`}
+                />
               ) : (
-                <FiMenu className={`block h-6 w-6 ${darkMode ? 'text-white' : 'text-gray-700'}`} />
+                <FiMenu
+                  className={`block h-6 w-6 ${darkMode ? "text-white" : "text-gray-700"}`}
+                />
               )}
             </button>
           </div>
@@ -97,7 +100,9 @@ export default function Navbar({ cartCount }) {
       {/* Mobile menu */}
       {mobileMenuOpen && (
         <div className=" md:hidden">
-          <div className={` ${darkMode ? 'bg-gray-900' : 'bg-amber-100'} px-2 pt-2 pb-3 space-y-1 z-5000  sm:${darkMode ? 'bg-gray-900' : 'bg-amber-100'} sm:px-3`}>
+          <div
+            className={` ${darkMode ? "bg-black" : "bg-amber-100"} px-2 pt-2 pb-3 space-y-1 z-5000  sm:${darkMode ? "bg-black" : "bg-amber-100"} sm:px-3`}
+          >
             {navLinks.map((link) => (
               <Link
                 key={link.to}
@@ -105,8 +110,8 @@ export default function Navbar({ cartCount }) {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block px-3 py-2 rounded-md text-base font-medium ${
                   isActive(link.to)
-                    ? `${darkMode ? 'bg-gray-700 text-white' : 'bg-amber-200 text-gray-900'}`
-                    : `${darkMode ? 'text-gray-300 hover:bg-gray-700 hover:text-white' : 'text-gray-700 hover:bg-amber-200'}`
+                    ? `${darkMode ? "bg-gray-700 text-white" : "bg-amber-200 text-black"}`
+                    : `${darkMode ? "text-gray-300 hover:bg-gray-700 hover:text-white" : "text-gray-700 hover:bg-amber-200"}`
                 }`}
               >
                 {link.label}
@@ -118,14 +123,16 @@ export default function Navbar({ cartCount }) {
                 setMobileMenuOpen(false);
               }}
               className={`w-full text-left px-3 py-2 rounded-md text-base font-medium ${
-                darkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-amber-200'
+                darkMode
+                  ? "text-gray-300 hover:bg-gray-700"
+                  : "text-gray-700 hover:bg-amber-200"
               }`}
             >
-              {darkMode ? 'Light Mode' : 'Dark Mode'}
+              {darkMode ? "Light Mode" : "Dark Mode"}
             </button>
           </div>
         </div>
       )}
     </nav>
   );
-};
+}

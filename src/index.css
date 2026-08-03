@@ -1,4 +1,24 @@
+/* Place external @import rules before @import "tailwindcss" */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,400;0,700&family=Montserrat:ital,wght@0,400;0,600;0,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Work+Sans:ital,wght@0,400;0,500&display=swap');
+
 @import "tailwindcss";
+/* 1. the local font */
+@font-face {
+  font-family: "Bussin";
+  src: url("../public/font/bussin-branding-font/bussin.otf") format("opentype"),
+  url("../public/font/bussin-branding-font/bussin.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@theme {
+  --font-bussin: "Bussin", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-cormorant: "Cormorant Garamond", serif;
+  --font-lato: "Lato", sans-serif;
+  --font-work: "Work Sans", sans-serif;
+}
 input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 100px white inset !important;
   -webkit-text-fill-color: black !important;
