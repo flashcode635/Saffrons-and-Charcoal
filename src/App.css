@@ -7,3 +7,13 @@
     height: 100vh;
     width:100%;
 }
+.menu-section{
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8)), url("./assets/menubg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 9; /* 10 is for navbar*/
+    height: 20vh;
+    width:100%;
+
+}

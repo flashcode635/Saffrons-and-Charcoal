@@ -56,7 +56,7 @@ export default function Home() {
       <div  className={"hero-image"}>
         <div className="flex h-screen  flex-col items-center justify-center bg-black/40 p-6 text-center">
           {/* heading */}
-          <h1 className="font-bussin text-5xl w-full font-bold uppercase text-white drop-shadow-lg md:text-8xl tracking-wider">
+          <h1 className="text-5xl w-full font-bold font-bussin uppercase text-white drop-shadow-lg md:text-8xl tracking-wider">
             SAFFRONS &  <br /> CHARCOAL
           </h1>
 
@@ -73,7 +73,7 @@ export default function Home() {
       <div className={`py-12 ${darkMode?'bg-gray-800':'bg-amber-50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className={`text-3xl font-extrabold sm:text-4xl ${darkMode ? 'text-white' : 'text-black'}`}>
+            <h2 className={`text-3xl font-extrabold font-montserrat sm:text-5xl ${darkMode ? 'text-white' : 'text-black'}`}>
               Food Categories
             </h2>
             <p className={`mt-3 max-w-2xl mx-auto text-xl ${darkMode ? 'text-gray-300' : 'text-gray-500'} sm:mt-4`}>
@@ -181,7 +181,7 @@ export default function Home() {
       </div>
 
       {/* CTA Section */}
-      <div className={`${darkMode ? 'bg-gray-800' : 'bg-amber-600'}`}>
+      <div className={`${darkMode ? 'bg-gray-800' : 'bg-black'}`}>
         <div className="max-w-2xl mx-auto text-center py-16 px-4 sm:py-20 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
             <span className="block">Hungry?</span>

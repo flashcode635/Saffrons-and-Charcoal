@@ -11,14 +11,25 @@
   font-style: normal;
   font-display: swap;
 }
+
 @theme {
-  --font-bussin: "Bussin", sans-serif;
-  --font-playfair: "Playfair Display", serif;
+  --font-bussin: "Bussin", sans-serif; /* logo */
+  --font-playfair: "Playfair Display", serif; /* logo */
   --font-montserrat: "Montserrat", sans-serif;
   --font-cormorant: "Cormorant Garamond", serif;
   --font-lato: "Lato", sans-serif;
   --font-work: "Work Sans", sans-serif;
 }
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-montserrat);
+  }
+  p{
+    font-family: var(--font-sans)
+  }
+}
+
 input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 100px white inset !important;
   -webkit-text-fill-color: black !important;

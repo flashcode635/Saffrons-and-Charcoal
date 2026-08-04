@@ -125,13 +125,15 @@ export default function Menu() {
   }
 
   return (
-    <div className={`min-h-screen  py-12 ${darkMode ? 'bg-black' : 'bg-gray-50'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+    <div className={``}>
+      {/* image */}
+      <div className={`menu-section`} > </div>
+      <div className="max-w-7xl bg-yellow-100 mx-auto px-4 sm:px-6 lg:px-10 py-3">
+        <div className=" text-center py-12 ">
           <h1 className={`text-3xl font-extrabold sm:text-4xl ${darkMode ? 'text-white' : 'text-black'}`}>
-            Our Menu
+            Featured Food
           </h1>
-          <p className={`mt-3 max-w-2xl mx-auto text-xl ${darkMode ? 'text-gray-300' : 'text-gray-500'} sm:mt-4`}>
+          <p className={`max-w-2xl mx-auto text-lg sm:mt-4`}>
             Delicious food made with love
           </p>
         </div>
