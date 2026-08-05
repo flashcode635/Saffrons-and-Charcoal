@@ -40,10 +40,10 @@ export default function Navbar({ cartCount }) {
               <Link
                 key={link.to}
                 to={link.to}
-                className={`px-3 py-2 rounded-md text-sm font-medium ${
+                className={`px-2.5 py-1.5 rounded-md text-md font-medium ${
                   isActive(link.to)
                     ? `bg-amber-300 text-black`
-                    : `text-gray-300 hover:bg-amber-100 hover:text-black`
+                    : `text-gray-200 hover:duration-200 hover:bg-amber-100 hover:text-black`
                 }`}
               >
                 {link.label}

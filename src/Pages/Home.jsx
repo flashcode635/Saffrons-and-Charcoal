@@ -11,6 +11,8 @@ import CheeseCake from '../assets/cheese-cake.jpg';
 import ColdCoffee from '../assets/ColdCoffee.jpg';
 import ChilliPotato from '../assets/ChilliPotato.jpg';
 import ChickenWings from '../assets/Chickenwings.jpg';
+import {ArraowRight} from "@/components/svg/arraowRight.jsx";
+import { FeaturedItems } from '@/components/featuredItems';
 
 // Sample data
 const categories = [
@@ -31,23 +33,6 @@ const featuredItems = [
 
 export default function Home() {
   const { darkMode } = useTheme();
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    // Simulate loading data
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen  flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-amber-500"></div>
-      </div>
-    );
-  }
 
   return (
     <div className={`min-h-screen  ${darkMode ? 'bg-black' : 'bg-gray-50'}`} style={{}}>
@@ -72,15 +57,17 @@ export default function Home() {
       {/* Food Categories */}
       <div className={`py-12 ${darkMode?'bg-gray-800':'bg-amber-50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* to be replaced */}
           <div className="text-center">
             <h2 className={`text-3xl font-extrabold font-montserrat sm:text-5xl ${darkMode ? 'text-white' : 'text-black'}`}>
               Food Categories
             </h2>
-            <p className={`mt-3 max-w-2xl mx-auto text-xl ${darkMode ? 'text-gray-300' : 'text-gray-500'} sm:mt-4`}>
-              Browse by your favorite food categories
+            <p className={`para mt-3 max-w-2xl mx-auto 
+              ${darkMode ? 'text-gray-300' : 'text-gray-500'} sm:mt-4`}>
+                Curated cuisines. Unforgettable experiences.
             </p>
           </div>
-
+{/* children */}
           <div className="mt-12">
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
               {categories.map((category) => (
@@ -92,8 +79,7 @@ export default function Home() {
                   <div className="relative h-48 overflow-hidden">
                     <img
                       src={category.image}
-                      alt={category.name}
-                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
+                      alt={category.name}                      loading="lazy"                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
                     />
                     {/* <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <span className=" text-xl font-semibold" 
@@ -116,134 +102,7 @@ export default function Home() {
       </div>
 
       {/* Featured Items */}
-      <div className={`py-12 ${darkMode ? 'bg-black' : 'bg-amber-100'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className={`text-3xl font-extrabold sm:text-4xl ${darkMode ? 'text-white' : 'text-black'}`}>
-              Featured Items
-            </h2>
-            <p className={`mt-3 max-w-2xl mx-auto text-xl ${darkMode ? 'text-gray-300' : 'text-gray-500'} sm:mt-4`}>
-              Our most popular dishes
-            </p>
-          </div>
-
-          <div className="mt-12">
-            <div className="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
-              {featuredItems.map((item) => (
-                <div
-                  key={item.id}
-                  className={`group relative ${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300`}
-                >
-                  <div className="w-full min-h-48 bg-gray-200 overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-48 object-cover object-center group-hover:opacity-75"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h3 className={`text-sm font-medium ${darkMode ? 'text-gray-200' : 'text-gray-700'}`}>
-                      <Link to={`/menu#${item.id}`}>
-                        <span aria-hidden="true" className="absolute inset-0" />
-                        {item.name}
-                      </Link>
-                    </h3>
-                    <p className="mt-1 text-sm text-amber-500"> {"\u20B9"} {item.price.toFixed(2)}</p>
-                    <p className="mt-1 text-sm text-gray-200 bg-amber-700 px-2 rounded-xl w-fit" >{item.category}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link
-              to="/menu"
-              className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-amber-600 hover:bg-amber-700"
-            >
-              View Full Menu
-              <svg
-                className="ml-2 -mr-1 w-5 h-5"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* CTA Section */}
-      <div className={`${darkMode ? 'bg-gray-800' : 'bg-black'}`}>
-        <div className="max-w-2xl mx-auto text-center py-16 px-4 sm:py-20 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
-            <span className="block">Hungry?</span>
-            <span className="block">Order your favorite food now.</span>
-          </h2>
-          <p className="mt-4 text-lg leading-6 text-amber-100">
-            Download our app for exclusive offers and faster ordering.
-          </p>
-          <div className="mt-8 flex justify-center space-x-4">
-            <a
-              href="#"
-              className="inline-flex items-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-amber-600 bg-white hover:bg-amber-50"
-            > App Store
-              {/* <span className="sr-only">Download on the App Store</span> */}
-              {/* <svg className="h-8 w-auto" fill="currentColor" viewBox="0 0 200 60">
-                <path d="M62.5 0h75v53.5h-75V0z" fill="#000" />
-                <path
-                  d="M100 20c-11.046 0-20 8.954-20 20s8.954 20 20 20 20-8.954 20-20-8.954-20-20-20zm0 36c-8.837 0-16-7.163-16-16s7.163-16 16-16 16 7.163 16 16-7.163 16-16 16z"
-                  fill="#FFF"
-                />
-                <path d="M100 28a12 12 0 100 24 12 12 0 000-24z" fill="#FFF" />
-              </svg> */}
-            </a>
-            <a
-              href="#"
-              className="inline-flex items-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-amber-200 bg-amber-700 hover:bg-amber-600"
-            style={{color:'beige'}}
-            >
-                Google Play
-              {/* <span className="sr-only">Get it on Google Play</span>
-              <svg className="h-8 w-auto" fill="currentColor" viewBox="0 0 200 60">
-                <path
-                  d="M62.5 0h75v53.5h-75V0z"
-                  fill="#000"
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                />
-                <path
-                  d="M100 15c-13.807 0-25 11.193-25 25s11.193 25 25 25 25-11.193 25-25-11.193-25-25-25zm0 46c-11.598 0-21-9.402-21-21s9.402-21 21-21 21 9.402 21 21-9.402 21-21 21z"
-                  fill="#FFF"
-                />
-                <path
-                  d="M100 20c11.046 0 20 8.954 20 20s-8.954 20-20 20-20-8.954-20-20 8.954-20 20-20z"
-                  fill="none"
-                  stroke="#FFF"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M100 25c8.284 0 15 6.716 15 15s-6.716 15-15 15-15-6.716-15-15 6.716-15 15-15z"
-                  fill="none"
-                  stroke="#FFF"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M100 30c5.523 0 10 4.477 10 10s-4.477 10-10 10-10-4.477-10-10 4.477-10 10-10z"
-                  fill="#FFF"
-                />
-              </svg> */}
-            </a>
-          </div>
-        </div>
-      </div>
+      <FeaturedItems/>
     </div>
   );
 }

@@ -8,7 +8,7 @@
     width:100%;
 }
 .menu-section{
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8)), url("./assets/menubg.png");
+    background: linear-gradient(to left, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.1)), url("./assets/menubg.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -16,4 +16,9 @@
     height: 20vh;
     width:100%;
 
+}
+.para{
+    font-weight: var(--font-weight-semibold) /* 600 */;
+    font-size: var(--text-lg) /* 1.125rem = 18px */;
+    line-height: var(--tw-leading, var(--text-lg--line-height) /* calc(1.75 / 1.125) ≈ 1.555556 */);
 }

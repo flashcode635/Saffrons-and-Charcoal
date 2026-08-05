@@ -1,6 +1,5 @@
 import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
-import { CartContext } from '../App';
 import { useTheme } from '../context/ThemeContext';
 
 export default function Cart({ cart, removeFromCart, updateQuantity }) {

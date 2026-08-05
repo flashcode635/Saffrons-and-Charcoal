@@ -59,7 +59,6 @@ export default function Menu() {
   const [searchParams] = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isLoading, setIsLoading] = useState(true);
   const location = useLocation();
 
   // Get category from URL on component mount
@@ -73,16 +72,9 @@ export default function Menu() {
     if (location.hash) {
       const element = document.querySelector(location.hash);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: 'auto' });
       }
     }
-    
-    // Simulate loading
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 800);
-    
-    return () => clearTimeout(timer);
   }, [searchParams, location]);
 
   // Filter items based on selected category and search query
@@ -97,32 +89,6 @@ export default function Menu() {
   const handleAddToCart = (item) => {
     addToCart(item);
   };
-
-  // Loading skeleton
-  if (isLoading) {
-    return (
-      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-black' : 'bg-yellow-50'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="animate-pulse">
-            <div className="h-8 bg-gray-300  rounded w-1/3 mb-8"></div>
-            <div className="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
-              {[...Array(8)].map((_, index) => (
-                <div key={index} className="bg-white  rounded-lg shadow overflow-hidden">
-                  <div className="h-48 bg-gray-300 "></div>
-                  <div className="p-4">
-                    <div className="h-4 bg-gray-300  rounded w-3/4 mb-2"></div>
-                    <div className="h-4 bg-gray-200  rounded w-1/4 mb-4"></div>
-                    <div className="h-3 bg-gray-200  rounded w-full mb-2"></div>
-                    <div className="h-3 bg-gray-200  rounded w-5/6"></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className={``}>
@@ -194,6 +160,7 @@ export default function Menu() {
                   <img
                     src={item.image}
                     alt={item.name}
+                    loading="lazy"
                     className="w-full h-48 object-cover object-center"
                   />
                 </div>
