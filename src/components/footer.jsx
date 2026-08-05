@@ -25,15 +25,16 @@ export default function Footer (){
 
                 {
                     footerDetails.map(
-                        (item)=>(
-                            <div className={`flex flex-col gap-1.5 md:gap-3 p-2 w-1/4 overflow-x-clip`}>
+                        (item, index)=>(
+                            <div key={`footer-section-${index}`} className={`flex flex-col gap-1.5 md:gap-3 p-2 w-1/4 overflow-x-clip`}>
                                 <h2 className={`text-orange-600 font-semibold text-xl 
                                  bg-gradient-to-r from-orange-600 to-transparent  bg-[length:100%_3px] bg-no-repeat bg-bottom max-w-fit`}
                                  >{item.heading}</h2>
-                                <ul className={`text-white font-sans flex flex-col gap-2`}>
-                                    {item.links.map((link)=>(
-                                        <li className={`flex gap-1 md:gap-2 items-center`}>
-                                            {link.icon && <link.icon className={"text-orange-600 size-4 items-center justify-center"}/>}
+                                <ul className={`text-white font-sans flex flex-col gap-2 pl-1 `}>
+                                    {item.links.map((link, linkIndex)=>(
+                                        <li key={`footer-link-${index}-${linkIndex}`} className={`flex gap-1 md:gap-2 items-center`}>
+                                            {link.icon ?
+                                            <link.icon className={"text-orange-600 size-4 items-center justify-center"}/> : <div className="w-1 h-auto"> </div> }
                                          <a href={link.link}> {link.data}</a>
                                         </li>
                                     ))}

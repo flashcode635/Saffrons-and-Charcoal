@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import HeadingPara from '../components/HeadingPara';
 import '../App.css';
 
 // Import images from assets
@@ -11,7 +12,6 @@ import CheeseCake from '../assets/cheese-cake.jpg';
 import ColdCoffee from '../assets/ColdCoffee.jpg';
 import ChilliPotato from '../assets/ChilliPotato.jpg';
 import ChickenWings from '../assets/Chickenwings.jpg';
-import {ArraowRight} from "@/components/svg/arraowRight.jsx";
 import { FeaturedItems } from '@/components/featuredItems';
 
 // Sample data
@@ -24,7 +24,7 @@ const categories = [
   { id: 6, name: 'Sides', image: ChilliPotato },
 ];
 
-const featuredItems = [
+export const featuredItems = [
   { id: 1, name: 'Classic Burger', price: 8.99, category: 'Burgers', image: Burger },
   { id: 2, name: 'Tomato Pizza', price: 12.99, category: 'Pizza', image: TomatoPizza },
   { id: 3, name: 'Chicken Wings', price: 10.99, category: 'Chicken', image: ChickenWings },
@@ -56,18 +56,7 @@ export default function Home() {
       </div>
       {/* Food Categories */}
       <div className={`py-12 ${darkMode?'bg-gray-800':'bg-amber-50'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* to be replaced */}
-          <div className="text-center">
-            <h2 className={`text-3xl font-extrabold font-montserrat sm:text-5xl ${darkMode ? 'text-white' : 'text-black'}`}>
-              Food Categories
-            </h2>
-            <p className={`para mt-3 max-w-2xl mx-auto 
-              ${darkMode ? 'text-gray-300' : 'text-gray-500'} sm:mt-4`}>
-                Curated cuisines. Unforgettable experiences.
-            </p>
-          </div>
-{/* children */}
+        <HeadingPara darkMode={darkMode}>
           <div className="mt-12">
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
               {categories.map((category) => (
@@ -79,7 +68,9 @@ export default function Home() {
                   <div className="relative h-48 overflow-hidden">
                     <img
                       src={category.image}
-                      alt={category.name}                      loading="lazy"                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
+                      alt={category.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
                     />
                     {/* <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <span className=" text-xl font-semibold" 
@@ -98,11 +89,11 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </div>
+        </HeadingPara>
       </div>
 
       {/* Featured Items */}
-      <FeaturedItems/>
+      <FeaturedItems darkMode={darkMode}/>
     </div>
   );
 }

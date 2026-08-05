@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useMemo } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { CartContext } from '../App';
 import { useTheme } from '../context/ThemeContext';
@@ -17,6 +17,8 @@ import HotDog from '../assets/HotDog.jpg';
 import SingleHotDog from '../assets/SingleHotDog.jpg';
 import TomatoPizza from '../assets/TomatoPizza.jpg';
 import SandWich from '../assets/SandWich.jpg';
+import { InputBox } from '@/components/inputBox';
+import { SearchIcon } from '@/components/svg/searchIcon';
 
 // Sample menu data
 const menuItems = [
@@ -59,6 +61,7 @@ export default function Menu() {
   const [searchParams] = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [imageLoaded, setImageLoaded] = useState({});
   const location = useLocation();
 
   // Get category from URL on component mount
@@ -72,72 +75,74 @@ export default function Menu() {
     if (location.hash) {
       const element = document.querySelector(location.hash);
       if (element) {
-        element.scrollIntoView({ behavior: 'auto' });
+        element.scrollIntoView({ behavior: 'smooth' });
       }
     }
   }, [searchParams, location]);
 
-  // Filter items based on selected category and search query
-  const filteredItems = menuItems.filter(item => {
-    const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
-    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         item.description.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  // Filter items based on selected category and search query - memoized for performance
+  const filteredItems = useMemo(() => {
+    return menuItems.filter(item => {
+      const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
+      const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                           item.description.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesCategory && matchesSearch;
+    });
+  }, [selectedCategory, searchQuery]);
 
   // Handle add to cart
   const handleAddToCart = (item) => {
     addToCart(item);
   };
 
+  // Track image load state
+  const handleImageLoad = (id) => {
+    setImageLoaded(prev => ({ ...prev, [id]: true }));
+  };
+
   return (
-    <div className={``}>
-      {/* image */}
-      <div className={`menu-section`} > </div>
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <div className={`menu-section relative h-64 md:h-96 overflow-hidden`}>
+        <div className="absolute inset-0 bg-gradient-to-r from-amber-600/20 to-orange-600/20" />
+      </div>
+      
       <div className="max-w-7xl bg-yellow-50 mx-auto px-4 sm:px-6 lg:px-10 py-3">
-        <div className=" text-center py-12 ">
+        {/* Header */}
+        <div className="text-center py-12">
           <h1 className={`text-3xl font-extrabold sm:text-4xl ${darkMode ? 'text-white' : 'text-black'}`}>
             Featured Food
           </h1>
-          <p className={`max-w-2xl mx-auto text-lg sm:mt-4`}>
+          <p className={`max-w-2xl mx-auto text-lg mt-4 ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>
             Delicious food made with love
           </p>
         </div>
 
         {/* Search and Filter */}
         <div className="mb-12">
-          <div className=" md:items-center md:justify-between gap-4">
+          <div className="space-y-4">
             {/* Search */}
-            <div className="relative flex-1 max-w-full justify-center items-center">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg className="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <input
-                type="text"
-                className={`block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md leading-5 ${
-                  darkMode ? 'bg-gray-800 text-white placeholder-gray-400' : 'bg-white text-black placeholder-gray-500'
-                } focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500`}
-                style={{justifyContent:'center',alignItems:'center', margin:'20px 0px'}}
-                placeholder="Search menu items..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+            <div className="relative w-full" style={{ margin: '20px 0px' }}>
+              <SearchIcon darkMode={darkMode} />
+              <InputBox 
+                darkMode={darkMode} 
+                searchQuery={searchQuery} 
+                setSearchQuery={setSearchQuery}
               />
             </div>
 
             {/* Category Filter */}
-            <div className="flex overflow-x-auto pb-2 space-x-2 md:space-x-4">
+            <div className="flex overflow-x-auto pb-2 space-x-2 md:space-x-4 scrollbar-hide">
               {categories.map((category) => (
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap ${
+                  className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                     selectedCategory === category
-                      ? 'bg-amber-600 text-white'
+                      ? 'bg-amber-600 text-white shadow-lg transform scale-105'
                       : darkMode
                       ? 'bg-gray-800 text-gray-300 hover:bg-gray-700'
-                      : 'bg-white text-gray-700 hover:bg-gray-100'
+                      : 'bg-white text-gray-700 hover:bg-gray-100 shadow'
                   }`}
                 >
                   {category}
@@ -147,38 +152,49 @@ export default function Menu() {
           </div>
         </div>
 
-        {/* Menu Items */}
+        {/* Menu Items Grid */}
         {filteredItems.length > 0 ? (
-          <div className="grid grid-cols-1 gap-y-10 gap-x-4 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+          <div className="grid grid-cols-1 gap-y-10 gap-x-4 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8 pb-12">
             {filteredItems.map((item) => (
               <div
                 key={item.id}
                 id={`item-${item.id}`}
-                className={`group relative ${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300`}
+                className={`group relative ${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1`}
               >
-                <div className="aspect-w-3 aspect-h-2 bg-gray-200 group-hover:opacity-75">
+                {/* Image Container with fixed height and loading placeholder */}
+                <div className="relative w-full h-48 bg-gray-200 overflow-hidden">
+                  {/* Skeleton loader */}
+                  {!imageLoaded[item.id] && (
+                    <div className="absolute inset-0 bg-gray-200 animate-pulse" />
+                  )}
                   <img
                     src={item.image}
                     alt={item.name}
                     loading="lazy"
-                    className="w-full h-48 object-cover object-center"
+                    onLoad={() => handleImageLoad(item.id)}
+                    className={`w-full h-48 object-cover object-center transition-all duration-500 ${
+                      imageLoaded[item.id] ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+                    } group-hover:scale-110`}
                   />
                 </div>
+                
+                {/* Content */}
                 <div className="p-4">
                   <div className="flex justify-between items-start">
-                    <div>
+                    <div className="flex-1">
                       <h3 className={`text-lg font-medium ${darkMode ? 'text-white' : 'text-black'}`}>
                         {item.name}
                       </h3>
-                    <p className="mt-1 text-sm text-amber-600">{"\u20B9"}{item.price.toFixed(2)}</p>
-
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
+                      <p className="mt-1 text-sm text-amber-600 font-semibold">
+                        {"\u20B9"}{item.price.toFixed(2)}
+                      </p>
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 mt-2">
                         {item.category}
                       </span>
                     </div>
                     <button
                       onClick={() => handleAddToCart(item)}
-                      className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500"
+                      className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500 transition-colors duration-200"
                     >
                       Add to Cart
                     </button>
@@ -191,6 +207,7 @@ export default function Menu() {
             ))}
           </div>
         ) : (
+          // Empty State
           <div className="text-center py-12">
             <svg
               className="mx-auto h-12 w-12 text-gray-400"
@@ -219,7 +236,7 @@ export default function Menu() {
                   setSelectedCategory('All');
                   setSearchQuery('');
                 }}
-                className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500"
+                className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500 transition-colors duration-200"
               >
                 View all items
               </button>

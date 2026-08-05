@@ -1,4 +1,20 @@
-export const FeaturedItems=()=>{
+import { Link } from 'react-router-dom';
+import Burger from '../assets/Burger.jpg';
+import TomatoPizza from '../assets/TomatoPizza.jpg';
+import HotDog from '../assets/HotDog.jpg';
+import CheeseCake from '../assets/cheese-cake.jpg';
+import ColdCoffee from '../assets/ColdCoffee.jpg';
+import ChickenWings from '../assets/Chickenwings.jpg';
+import {ArraowRight} from "@/components/svg/arraowRight.jsx";
+
+const featuredItems = [
+  { id: 1, name: 'Classic Burger', price: 8.99, category: 'Burgers', image: Burger },
+  { id: 2, name: 'Tomato Pizza', price: 12.99, category: 'Pizza', image: TomatoPizza },
+  { id: 3, name: 'Chicken Wings', price: 10.99, category: 'Chicken', image: ChickenWings },
+  { id: 4, name: 'Cheesecake', price: 7.99, category: 'Desserts', image: CheeseCake },
+];
+
+export const FeaturedItems = ({darkMode}) => {
     return(
         <>
             <div className={`py-12 ${darkMode ? 'bg-black' : 'bg-orange-50'}`}>

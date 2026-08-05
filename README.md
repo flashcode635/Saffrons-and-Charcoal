@@ -27,7 +27,10 @@ A modern, responsive food delivery web application built with React, React Route
 
 - Node.js (v14 or higher)
 - npm or yarn
-
+## font
+- monsteraat : heading
+- bussian : name
+- sans : para
 ### Installation
 
 1. Clone the repository:
