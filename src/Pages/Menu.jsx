@@ -101,7 +101,7 @@ export default function Menu() {
   // Loading skeleton
   if (isLoading) {
     return (
-      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-black' : 'bg-yellow-100'}`}>
+      <div className={`min-h-screen  py-12 ${darkMode ? 'bg-black' : 'bg-yellow-50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="animate-pulse">
             <div className="h-8 bg-gray-300  rounded w-1/3 mb-8"></div>
@@ -128,7 +128,7 @@ export default function Menu() {
     <div className={``}>
       {/* image */}
       <div className={`menu-section`} > </div>
-      <div className="max-w-7xl bg-yellow-100 mx-auto px-4 sm:px-6 lg:px-10 py-3">
+      <div className="max-w-7xl bg-yellow-50 mx-auto px-4 sm:px-6 lg:px-10 py-3">
         <div className=" text-center py-12 ">
           <h1 className={`text-3xl font-extrabold sm:text-4xl ${darkMode ? 'text-white' : 'text-black'}`}>
             Featured Food
@@ -183,7 +183,7 @@ export default function Menu() {
 
         {/* Menu Items */}
         {filteredItems.length > 0 ? (
-          <div className="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+          <div className="grid grid-cols-1 gap-y-10 gap-x-4 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
             {filteredItems.map((item) => (
               <div
                 key={item.id}

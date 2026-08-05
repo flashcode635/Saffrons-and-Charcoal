@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FiShoppingCart, FiSun, FiMoon, FiMenu, FiX } from "react-icons/fi";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../context/ThemeContext.jsx";
 
 export default function Navbar({ cartCount }) {
   const { darkMode, toggleTheme } = useTheme();
