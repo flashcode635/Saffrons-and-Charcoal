@@ -1,13 +1,13 @@
 import React, { useState, createContext } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/navbar.jsx';
-import Home from './Pages/Home';
-import Menu from './Pages/Menu';
-import Cart from './Pages/Cart';
-import Checkout from './Pages/Checkout';
-import { useTheme } from './context/ThemeContext';
-import './App.css';
-import Footer from "./components/footer.jsx";
+import Navbar from '@/components/navbar.jsx';
+import Home from '@/Pages/Home';
+import Menu from '@/Pages/Menu';
+import Cart from '@/Pages/Cart';
+import Checkout from '@/Pages/Checkout';
+import { useTheme } from '@/context/ThemeContext';
+import '@/App.css';
+import Footer from "@/components/footer.jsx";
 
 export const CartContext = createContext();
 
