@@ -43,7 +43,7 @@ export default function Navbar({ cartCount }) {
                 className={`px-2.5 py-1.5 rounded-md text-md font-medium ${
                   isActive(link.to)
                     ? `bg-amber-300 text-black`
-                    : `text-gray-200 hover:duration-200 hover:bg-amber-100 hover:text-black`
+                    : `text-gray-200 transition-all duration-700 hover:bg-amber-100 hover:text-black`
                 }`}
               >
                 {link.label}
@@ -111,7 +111,7 @@ export default function Navbar({ cartCount }) {
                 className={`block px-3 py-2 rounded-md text-base font-medium ${
                   isActive(link.to)
                     ? `${darkMode ? "bg-gray-700 text-white" : "bg-amber-200 text-black"}`
-                    : `${darkMode ? "text-gray-300 hover:bg-gray-700 hover:text-white" : "text-gray-700 hover:bg-amber-200"}`
+                    : `${darkMode ? "text-gray-300 transition-all duration-700 hover:bg-gray-700 hover:text-white" : "text-gray-700 transition-all duration-700 hover:bg-amber-200"}`
                 }`}
               >
                 {link.label}
@@ -122,7 +122,7 @@ export default function Navbar({ cartCount }) {
                 toggleTheme();
                 setMobileMenuOpen(false);
               }}
-              className={`w-full text-left px-3 py-2 rounded-md text-base font-medium ${
+              className={`w-full text-left px-3 py-2 rounded-md text-base font-medium transition-all duration-700 ${
                 darkMode
                   ? "text-gray-300 hover:bg-gray-700"
                   : "text-gray-700 hover:bg-amber-200"
