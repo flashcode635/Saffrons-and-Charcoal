@@ -22,14 +22,16 @@ export default function Navbar({ cartCount }) {
         style={{
           boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
         }}
-        className={`max-w-7xl m-4 rounded-xl px-4 sm:px-6 lg:px-8 bg-yellow-50/20   `}
+        className={`max-w-7xl m-4 rounded-xl px-4 sm:px-6 lg:px-8 bg-yellow-50/9 backdrop-blur-sm `}
       >
         <div className="flex justify-between   h-14 ">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
             <Link to="/" className="flex items-center">
               <span className={`text-2xl font-bold text-white font-bussin `}>
-                SAFFRONS & CHARCOAL
+                <span className="md:hidden
+                tracking-[5px] ">S&amp;C</span> {/* Shows short logo on mobile menu bar */}
+                <span className="hidden md:inline">SAFFRONS &amp; CHARCOAL</span> {/* Shows full logo on desktop navbar */}
               </span>
             </Link>
           </div>
@@ -69,7 +71,7 @@ export default function Navbar({ cartCount }) {
           <div className="flex items-center md:hidden z-50">
             <Link to="/cart" className="p-2 mr-2 relative">
               <FiShoppingCart
-                className={`h-6 w-6 ${darkMode ? "text-white" : "text-gray-700"}`}
+                className={`text-white size-6`}
               />
               {cartCount > 0 && (
                 <span className="absolute -top-1 -right-1 inline-flex items-center justify-center h-5 w-5 rounded-full bg-red-500 text-xs text-white">
@@ -85,11 +87,11 @@ export default function Navbar({ cartCount }) {
               <span className="sr-only">Open main menu</span>
               {mobileMenuOpen ? (
                 <FiX
-                  className={`block h-6 w-6 ${darkMode ? "text-white" : "text-gray-700"}`}
+                  className={`block h-6 w-6 text-white`}
                 />
               ) : (
                 <FiMenu
-                  className={`block h-6 w-6 ${darkMode ? "text-white" : "text-gray-700"}`}
+                  className={`block h-6 w-6 text-white`}
                 />
               )}
             </button>
@@ -110,26 +112,26 @@ export default function Navbar({ cartCount }) {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block px-3 py-2 rounded-md text-base font-medium ${
                   isActive(link.to)
-                    ? `${darkMode ? "bg-gray-700 text-white" : "bg-amber-200 text-black"}`
+                    ? "bg-amber-200 text-black"
                     : `${darkMode ? "text-gray-300 transition-all duration-700 hover:bg-gray-700 hover:text-white" : "text-gray-700 transition-all duration-700 hover:bg-amber-200"}`
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-            <button
-              onClick={() => {
-                toggleTheme();
-                setMobileMenuOpen(false);
-              }}
-              className={`w-full text-left px-3 py-2 rounded-md text-base font-medium transition-all duration-700 ${
-                darkMode
-                  ? "text-gray-300 hover:bg-gray-700"
-                  : "text-gray-700 hover:bg-amber-200"
-              }`}
-            >
-              {darkMode ? "Light Mode" : "Dark Mode"}
-            </button>
+            {/*<button*/}
+            {/*  onClick={() => {*/}
+            {/*    toggleTheme();*/}
+            {/*    setMobileMenuOpen(false);*/}
+            {/*  }}*/}
+            {/*  className={`w-full text-left px-3 py-2 rounded-md text-base font-medium transition-all duration-700 ${*/}
+            {/*    darkMode*/}
+            {/*      ? "text-gray-300 hover:bg-gray-700"*/}
+            {/*      : "text-gray-700 hover:bg-amber-200"*/}
+            {/*  }`}*/}
+            {/*>*/}
+            {/*  {darkMode ? "Light Mode" : "Dark Mode"}*/}
+            {/*</button>*/}
           </div>
         </div>
       )}

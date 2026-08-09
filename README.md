@@ -1,6 +1,4 @@
-# SAFFRONS &
-
-CHARCOAL - Food Delivery App
+# SAFFRONS & CHARCOAL - Food Delivery App
 
 A modern, responsive food delivery web application built with React, React Router, and Tailwind CSS. The app features a dark/light theme toggle, cart functionality, and a smooth user experience.
 

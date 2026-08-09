@@ -9,42 +9,70 @@ export default function Footer (){
         {heading: "Contact US",
             links: [
                 {icon: Phone ,data:"91-20202-20202"},
-                {icon: Mail, data:"info@craftoverflame.corn"},
-                {icon: Location, data:"flat no. 123, imagica street"}
+                {icon: Mail, data:"info@crafters.corn"},
+                {icon: Location, data:`C-1 imagic street`}
             ]
         }
     ]
     return(
         <>
-            <div className={`bg-black w-full h-fit px-15 flex justify-between items-center `}>
-                <div className={`flex items-center justify-center`}>
+            <div className="w-full bg-black px-6 py-10 flex items-center justify-center">
+                <div className="mx-auto max-w-7xl flex flex-col lg:flex-row justify-between items-center gap-10">
 
-                    <img style={{width: `${size}`, height: `${size}`}} alt={`Saffron & Charcoal`} loading="lazy" src={'../public/logo.png'}/>
-                    <p className={`font-bold text-lg text-white font-sans` }>Crafted Over Flame,<br/> Finished with Passion.</p>
-                </div>
+                    {/* Logo Section */}
+                    <div className="flex flex-col sm:flex-row  sm:justify-center sm:items-center gap-4 max-w-sm">
+                        <img
+                            src="/logo.png"
+                            alt="Saffron & Charcoal"
+                            loading="lazy"
+                            style={{ width: size, height: size }}
+                        />
 
-                {
-                    footerDetails.map(
-                        (item, index)=>(
-                            <div key={`footer-section-${index}`} className={`flex flex-col gap-1.5 md:gap-3 p-2 w-1/4 overflow-x-clip`}>
-                                <h2 className={`text-orange-600 font-semibold text-xl 
-                                 bg-gradient-to-r from-orange-600 to-transparent  bg-[length:100%_3px] bg-no-repeat bg-bottom max-w-fit`}
-                                 >{item.heading}</h2>
-                                <ul className={`text-white font-sans flex flex-col gap-2 pl-1 `}>
-                                    {item.links.map((link, linkIndex)=>(
-                                        <li key={`footer-link-${index}-${linkIndex}`} className={`flex gap-1 md:gap-2 items-center`}>
-                                            {link.icon ?
-                                            <link.icon className={"text-orange-600 size-4 items-center justify-center"}/> : <div className="w-1 h-auto"> </div> }
-                                         <a href={link.link}> {link.data}</a>
+                        <p className="text-white text-lg font-bold leading-relaxed tracking-wide">
+                            Crafted Over Flame,
+                            <br />
+                            Finished with Passion.
+                        </p>
+                    </div>
+
+                    {/* Footer Links */}
+                    <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 flex-1">
+
+                        {footerDetails.map((item, index) => (
+                            <div
+                                key={index}
+                                className="min-w-0"
+                            >
+                                <h2
+                                    className="inline-block text-xl font-semibold text-orange-500 pb-1 border-b border-orange-500/40"
+                                >
+                                    {item.heading}
+                                </h2>
+
+                                <ul className="mt-4 space-y-3 text-white">
+                                    {item.links.map((link, i) => (
+                                        <li
+                                            key={i}
+                                            className="flex flex-wrap items-center gap-2"
+                                        >
+                                            {link.icon && (
+                                                <link.icon className="text-orange-500 h-4 w-4 shrink-0" />
+                                            )}
+
+                                            <a
+                                                href={link.link}
+                                                className="hover:text-orange-400 transition-colors break-words"
+                                            >
+                                                {link.data}
+                                            </a>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
-                        )
-                    )
+                        ))}
 
-                }
-
+                    </div>
+                </div>
             </div>
         </>
     )

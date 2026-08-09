@@ -1,35 +1,25 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import HeadingPara from '../components/HeadingPara';
 import '../App.css';
 
-// Import images from assets
-import Burger from '../assets/Burger.jpg';
-import TomatoPizza from '../assets/TomatoPizza.jpg';
-import HotDog from '../assets/HotDog.jpg';
-import CheeseCake from '../assets/cheese-cake.jpg';
-import ColdCoffee from '../assets/ColdCoffee.jpg';
-import ChilliPotato from '../assets/ChilliPotato.jpg';
-import ChickenWings from '../assets/Chickenwings.jpg';
+import { Image_map } from '@/constants/menuItems';
 import { FeaturedItems } from '@/components/featuredItems';
+import CarousalSpiral from "@/components/carousalSprial.jsx";
+import CategoryCarousel from "@/components/categorieCarousel.jsx";
 
 // Sample data
-const categories = [
-  { id: 1, name: 'Burgers', image: Burger },
-  { id: 2, name: 'Pizza', image: TomatoPizza },
-  { id: 3, name: 'Hot Dogs', image: HotDog },
-  { id: 4, name: 'Desserts', image: CheeseCake },
-  { id: 5, name: 'Beverages', image: ColdCoffee },
-  { id: 6, name: 'Sides', image: ChilliPotato },
+// eslint-disable-next-line react-refresh/only-export-components
+export const categories = [
+  { id: 1, name: 'Burgers', image: Image_map.Classic_Gourmet_Burger },
+  { id: 2, name: 'Pizza', image: Image_map.Margherita_Pizza },
+  { id: 3, name: 'Hot Dogs', image: Image_map.Classic_Hot_Dog },
+  { id: 4, name: 'Desserts', image: Image_map.New_York_Cheesecake },
+  { id: 5, name: 'Beverages', image: Image_map.Classic_Cold_Coffee },
+  { id: 6, name: 'Sides', image: Image_map.Honey_Chilli_Potato },
 ];
 
-export const featuredItems = [
-  { id: 1, name: 'Classic Burger', price: 8.99, category: 'Burgers', image: Burger },
-  { id: 2, name: 'Tomato Pizza', price: 12.99, category: 'Pizza', image: TomatoPizza },
-  { id: 3, name: 'Chicken Wings', price: 10.99, category: 'Chicken', image: ChickenWings },
-  { id: 4, name: 'Cheesecake', price: 7.99, category: 'Desserts', image: CheeseCake },
-];
 
 export default function Home() {
   const { darkMode } = useTheme();
@@ -54,46 +44,51 @@ export default function Home() {
         </div>
 
       </div>
-      {/* Food Categories */}
-      <div className={`py-12 ${darkMode?'bg-gray-800':'bg-amber-50'}`}>
-        <HeadingPara darkMode={darkMode}>
-          <div className="mt-12">
-            <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-              {categories.map((category) => (
-                <Link
-                  key={category.id}
-                  to={`/menu?category=${category.name.toLowerCase()}`}
-                  className="group relative bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
-                >
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={category.image}
-                      alt={category.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
-                    />
-                    {/* <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <span className=" text-xl font-semibold" 
-                       style={{color:`${darkMode?'white':'black'}`}}>
-                        {category.name}</span>
-                    </div> */}
-                  </div>
-                  <div className="p-4" 
-                  style={{color:` ${darkMode ? 'white' : 'black'}`,
-                            backgroundColor:`${darkMode?'rgb(17, 24, 39)':'white'}`}} >
-                    <h3 className={`text-lg font-medium text-center`} >
-                      {category.name}
-                    </h3>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </HeadingPara>
-      </div>
 
       {/* Featured Items */}
-      <FeaturedItems darkMode={darkMode}/>
+      {/*<FeaturedItems darkMode={darkMode}/>*/}
+
+      {/* Food Categories */}
+      {/*<div className={`py-12 ${darkMode?'bg-gray-800':'bg-amber-50'}`}>*/}
+      {/*  <HeadingPara title="Food Categories">*/}
+      {/*    <div className="mt-12">*/}
+      {/*      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:grid-cols-4">*/}
+      {/*        {categories.map((category) => (*/}
+      {/*          <Link*/}
+      {/*            key={category.id}*/}
+      {/*            to={`/menu?category=${category.name.toLowerCase()}`}*/}
+      {/*            className="group relative bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"*/}
+      {/*          >*/}
+      {/*            <div className="relative h-48 overflow-hidden">*/}
+      {/*              <img*/}
+      {/*                src={category.image}*/}
+      {/*                alt={category.name}*/}
+      {/*                loading="lazy"*/}
+      {/*                className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"*/}
+      {/*              />*/}
+      {/*              /!* <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">*/}
+      {/*                <span className=" text-xl font-semibold" */}
+      {/*                 style={{color:`${darkMode?'white':'black'}`}}>*/}
+      {/*                  {category.name}</span>*/}
+      {/*              </div> *!/*/}
+      {/*            </div>*/}
+      {/*            <div className="p-4" */}
+      {/*            style={{color:` ${darkMode ? 'white' : 'black'}`,*/}
+      {/*                      backgroundColor:`${darkMode?'rgb(17, 24, 39)':'white'}`}} >*/}
+      {/*              <h3 className={`text-lg font-medium text-center`} >*/}
+      {/*                {category.name}*/}
+      {/*              </h3>*/}
+      {/*            </div>*/}
+      {/*          </Link>*/}
+      {/*        ))}*/}
+      {/*      </div>*/}
+      {/*    </div>*/}
+      {/*  </HeadingPara>*/}
+      {/*</div>*/}
+
+    <CategoryCarousel/>
+    {/*  test*/}
+      <CarousalSpiral/>
     </div>
   );
 }

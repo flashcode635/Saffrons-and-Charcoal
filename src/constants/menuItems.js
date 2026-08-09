@@ -17,7 +17,7 @@ import SandWich from '../assets/SandWich.jpg';
 export const menuItems=[
     {
     id: 1,
-        name: 'Paneer Tikka',
+    name: 'Paneer Tikka',
     price: 349,
     category: 'Starters',
     description: 'Cottage cheese cubes marinated in spiced yogurt and grilled in a clay oven',
@@ -25,7 +25,7 @@ export const menuItems=[
 },
 {
     id: 2,
-        name: 'Crispy Chicken Wings',
+    name: 'Crispy Chicken Wings',
     price: 399,
     category: 'Starters',
     description: 'Golden fried chicken wings tossed in your choice of spicy buffalo or BBQ sauce',
@@ -283,3 +283,8 @@ export const menuItems=[
 ];
 
 export const categories = ['All', ...Array.from(new Set(menuItems.map(item => item.category)))];
+
+export const Image_map = menuItems.reduce((map, item) => {
+    map[item.name.replaceAll(' ', '_')] = item.image;
+    return map;
+}, {});

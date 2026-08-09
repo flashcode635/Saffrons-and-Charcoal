@@ -4,7 +4,8 @@ import { CartContext } from '../App';
 import { useTheme } from '../context/ThemeContext';
 import { InputBox } from '@/components/inputBox';
 import { SearchIcon } from '@/components/svg/searchIcon';
-import { menuItems, categories } from '@/constants/menuItems';
+import { menuItems } from '@/constants/menuItems';
+import { categories } from '@/constants/menuItems'; 
 import HeroBg from '@/assets/menubg.png';
 
 
@@ -24,9 +25,7 @@ const MenuItemCard = memo(({ item, darkMode, handleAddToCart }) => {
   return (
       <div
           id={`item-${item.id}`}
-          className={`group relative flex flex-col justify-between rounded-2xl overflow-hidden transition-shadow duration-300 ease-out hover:shadow-2xl border ${
-              darkMode ? 'bg-gray-800/90 border-gray-700/60 hover:border-gray-600' : 'bg-white border-amber-100/80 hover:border-amber-200'
-          }`}
+          className={`group relative flex flex-col justify-between rounded-2xl overflow-hidden transition-shadow duration-300 ease-out hover:shadow-2xl border bg-white border-amber-100/80 hover:border-amber-200`}
           style={{ contentVisibility: 'auto', containIntrinsicSize: '0px 380px' }}
       >
         {/* Image Container */}
