@@ -26,9 +26,9 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
   // empty cart
   if (cart.length === 0) {
     return (
-      <div className={`min-h-screen  py-12 bg-black`}>
+      <div className={`min-h-screen  py-12 bg-orange-800/4 `}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center flex justify-center items-center flex-col pt-10">
+          <div className="text-center flex justify-center items-center flex-col pt-10 gap-3 ">
             {/*<svg*/}
             {/*  className="mx-auto h-12 w-12 text-gray-400"*/}
             {/*  fill="none"*/}
@@ -43,14 +43,14 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
             {/*    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"*/}
             {/*  />*/}
             {/*</svg>*/}
-          <FiShoppingCart className={`text-gray-200 size-16`} />
+          <FiShoppingCart className={`text-gray-400 size-16`} />
             <h2 className={`text-lg font-medium text-black`}>
               Your cart is empty
             </h2>
-            <p className={`mt-1 text-sm text-gray-500`}>
+            <p className={`text-md text-gray-500`}>
               Looks like you haven't added any cuisine to your cart yet.
             </p>
-            <div className="mt-6">
+            <div className="mt-2">
               <Link
                 to="/menu"
                 className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500"
@@ -79,9 +79,9 @@ export default function Cart({ cart, removeFromCart, updateQuantity }) {
 else{
 
   return (
-    <div className={`min-h-screen  py-22 bg-gray-50`}>
+    <div className={`min-h-screen  py-22 bg-orange-50/40`}>
       <HeadingPara title={"Shopping Cart"} >
-        <div className="lg:grid lg:grid-cols-12 lg:gap-x-12 lg:items-start">
+        <div className="lg:grid lg:grid-cols-12 lg:gap-x-12 lg:mt-8 lg:items-start">
           {/* Cart items */}
           <div className="lg:col-span-7">
             <div className="space-y-4">
@@ -104,7 +104,7 @@ else{
                           <h3 className="text-black">
                             {item.name}
                           </h3>
-                          <p className={`ml-4  text-black`}>${(item.price * item.quantity).toFixed(2)}</p>
+                          <p className={`ml-4  text-black`}>₹{(item.price * item.quantity).toFixed(2)}</p>
                         </div>
                         <p className={`mt-1 text-sm text-gray-500`}>
                           {item.category}
@@ -159,7 +159,7 @@ else{
                     Subtotal
                   </p>
                   <p className={`text-sm font-medium text-black`}>
-                    ${subtotal.toFixed(2)}
+                    ₹{subtotal.toFixed(2)}
                   </p>
                 </div>
 
@@ -168,7 +168,7 @@ else{
                     Total
                   </p>
                   <p className={`text-base font-medium text-black`}>
-                    ${total.toFixed(2)}
+                    ₹{total.toFixed(2)}
                   </p>
                 </div>
               </div>

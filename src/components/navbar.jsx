@@ -29,9 +29,9 @@ export default function Navbar({ cartCount }) {
           <div className="flex-shrink-0 flex items-center">
             <Link to="/" className="flex items-center">
               <span className={`text-2xl font-bold text-white font-bussin `}>
-                <span className="md:hidden
+                <span className="md:hidden text-amber-400
                 tracking-[5px] ">S&amp;C</span> {/* Shows short logo on mobile menu bar */}
-                <span className="hidden md:inline">SAFFRONS &amp; CHARCOAL</span> {/* Shows full logo on desktop navbar */}
+                <span className="hidden md:inline text-amber-400">SAFFRONS &amp; CHARCOAL</span> {/* Shows full logo on desktop navbar */}
               </span>
             </Link>
           </div>
@@ -39,22 +39,22 @@ export default function Navbar({ cartCount }) {
           {/* Desktop Navigation */}
           <div className="hidden md:ml-6 md:flex md:items-center md:space-x-8">
             {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`px-2.5 py-1.5 rounded-md text-md font-medium ${
-                  isActive(link.to)
-                    ? `bg-amber-300 text-black`
-                    : `text-gray-200 transition-all duration-700 hover:bg-amber-100 hover:text-black`
-                }`}
-              >
-                {link.label}
-                {link.to === "/cart" && cartCount > 0 && (
-                  <span className="ml-1 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
+                <Link
+                    key={link.to}
+                    to={link.to}
+                    className={`relative px-2.5 py-1.5 rounded-md text-md font-medium ${
+                        isActive(link.to)
+                            ? `bg-amber-300/80 text-black text-shadow-black`
+                            : `text-yellow-500 transition-all duration-500 hover:bg-amber-100 hover:text-yellow-900`
+                    }`}
+                >
+                  {link.label}
+                  {link.to === "/cart" && cartCount > 0 && (
+                      <span className="absolute -top-0 -right-2 inline-flex items-center justify-center px-1.5 pt-1 pb-0.5 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
                     {cartCount}
                   </span>
-                )}
-              </Link>
+                  )}
+                </Link>
             ))}
 
             {/* Theme Toggle */}
